@@ -14,16 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   teamNumber: 3354
   teamName: Tecdroid
-  robotImage: {fileID: 0}
+  robotImage: {fileID: 21300000, guid: 05a3f560eeccc234b929eb510308b03e, type: 3}
   mainRobot:
-    displayName: Tecdroid
-    robotPrefab: {fileID: 4040060385164484686, guid: 86d56cf680acae547bccaf4a00fb73af,
+    displayName: Tutankabot
+    robotPrefab: {fileID: 4595588402737323329, guid: a39f3d8eac35f184b9b0e4acec530ff1,
       type: 3}
     mainMenuPrefab: {fileID: 7502940478676977815, guid: 0d3fd7b88cd805e45bbd24630bd88aeb,
       type: 3}
     spawnSelectionPrefab: {fileID: 891357413966212477, guid: a7cf66d2921c9dc4ca03aca8ac94d440,
       type: 3}
-    preloadGamePiece: {fileID: 0}
+    preloadGamePiece: {fileID: 2886892246794840118, guid: 96adc4350dc09d942b6bf56af73710ca,
+      type: 3}
     tutorialCards:
     - {fileID: 2456871196093972685, guid: 961f6460fe466d8419c824632e3e827f, type: 3}
     - {fileID: 6731787848212593254, guid: d9480180224787d4d876b6edf348825c, type: 3}
