@@ -17,9 +17,9 @@ MonoBehaviour:
   robotImage: {fileID: 21300000, guid: 05a3f560eeccc234b929eb510308b03e, type: 3}
   mainRobot:
     displayName: Tutankabot
-    robotPrefab: {fileID: 4595588402737323329, guid: a39f3d8eac35f184b9b0e4acec530ff1,
+    robotPrefab: {fileID: 4040060385164484686, guid: 86d56cf680acae547bccaf4a00fb73af,
       type: 3}
-    mainMenuPrefab: {fileID: 7502940478676977815, guid: 0d3fd7b88cd805e45bbd24630bd88aeb,
+    mainMenuPrefab: {fileID: 2267155842635111127, guid: 59183f793ff540a4dbf1199ecadcb642,
       type: 3}
     spawnSelectionPrefab: {fileID: 891357413966212477, guid: a7cf66d2921c9dc4ca03aca8ac94d440,
       type: 3}
