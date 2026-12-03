@@ -29,4 +29,17 @@ MonoBehaviour:
     - {fileID: 1779965574049076787, guid: 66e919ad6053f724284f7cf27859942a, type: 3}
     - {fileID: 4398047768580872454, guid: b4ec9957925fbf34da7f45eb883240a4, type: 3}
     - {fileID: 3842083639759534020, guid: 529ac1b4d26878a448e7d159165c13ff, type: 3}
-  alternateRobots: []
+  alternateRobots:
+  - displayName: Reroll
+    robotPrefab: {fileID: 4595588402737323329, guid: 529df5d0f2e59fa4da776f300a1bff98,
+      type: 3}
+    mainMenuPrefab: {fileID: 9125665557773026323, guid: 150bbebd3169252408ef1b37d5f01beb,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 1226632900849708915, guid: 50b3ccae9baf5524494979c0591723bd,
+      type: 3}
+    preloadGamePiece: {fileID: 2886892246794840118, guid: 96adc4350dc09d942b6bf56af73710ca,
+      type: 3}
+    tutorialCards:
+    - {fileID: 6829736770845459078, guid: 1cef72bca5269ba4c9a77afc82f3e69a, type: 3}
+    - {fileID: 6829736770845459078, guid: d417a38cd4b0c074bb19f6352c485aea, type: 3}
+    - {fileID: 6829736770845459078, guid: 2b391dfd166d5124c9c93faf97d7a157, type: 3}

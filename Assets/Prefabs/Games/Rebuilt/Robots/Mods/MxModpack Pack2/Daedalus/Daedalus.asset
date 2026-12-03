@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be1409438a6844eea96767966da7413b, type: 3}
+  m_Name: Daedalus
+  m_EditorClassIdentifier: 
+  teamNumber: 7102
+  teamName: Daedalus
+  robotImage: {fileID: 0}
+  mainRobot:
+    displayName: Daedalus
+    robotPrefab: {fileID: 500406385601514978, guid: 021d57118b6bd234ca152c78829d1594,
+      type: 3}
+    mainMenuPrefab: {fileID: 7253881439648027118, guid: b25473ab59b044148a66ca61ddb9ec39,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 1905745834355035243, guid: 18bb7eeb28c313f4b9d9eec9065b7f3e,
+      type: 3}
+    preloadGamePiece: {fileID: 0}
+    tutorialCards:
+    - {fileID: 399291336429886480, guid: 95011aa3cb625ba4682f706d7ef8fdb7, type: 3}
+    - {fileID: 1040628907301631209, guid: 3193ce1c8bb4e6f4faf6a51dcd3a11e0, type: 3}
+    - {fileID: 6439496621630411266, guid: 7c4588e100e93194c940b3f4895fd4ce, type: 3}
+  alternateRobots: []

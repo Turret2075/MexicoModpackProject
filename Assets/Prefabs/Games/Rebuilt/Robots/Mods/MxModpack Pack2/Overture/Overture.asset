@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be1409438a6844eea96767966da7413b, type: 3}
+  m_Name: Overture
+  m_EditorClassIdentifier: 
+  teamNumber: 7421
+  teamName: Overture
+  robotImage: {fileID: 0}
+  mainRobot:
+    displayName: Overture
+    robotPrefab: {fileID: 6432313615324500539, guid: 2a91e221bef64324887c6f3cd3044123,
+      type: 3}
+    mainMenuPrefab: {fileID: 782676318857700006, guid: 0983e8a427bc2ef448c706baef9cd6ab,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 6470394741336789481, guid: 36b8475628c1574469a2506f6674ce45,
+      type: 3}
+    preloadGamePiece: {fileID: 0}
+    tutorialCards:
+    - {fileID: 239124337056223744, guid: 42c4acd209e3b86498bea747383b379c, type: 3}
+    - {fileID: 5481455637306154053, guid: 7cd61bb5f9c243645a93e3fc6773f4f4, type: 3}
+    - {fileID: 751670926477034896, guid: 5979ce6fa43fcbd4b82206b6ad5fa661, type: 3}
+  alternateRobots: []

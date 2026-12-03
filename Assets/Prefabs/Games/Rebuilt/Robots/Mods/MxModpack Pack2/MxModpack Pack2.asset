@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e031b48ae5c148f090b1cba3d1097ada, type: 3}
+  m_Name: MxModpack Pack2
+  m_EditorClassIdentifier: 
+  modpackName: MxModpack Pack2
+  modpackVersion: 1.0.0
+  authorName: MexicoModpackTeam
+  description: 
+  thumbnail: {fileID: 0}
+  robots:
+  - {fileID: 11400000, guid: c8c8cf8263300004c8e18a6eccb747d6, type: 2}
+  - {fileID: 11400000, guid: dd6220c55b470e648a0e1307141d6c7d, type: 2}
+  - {fileID: 11400000, guid: 9c1483876b8122d408077eb343ddb17c, type: 2}
+  - {fileID: 11400000, guid: cded6c550e1d3074aa8c624bab6a8c1f, type: 2}

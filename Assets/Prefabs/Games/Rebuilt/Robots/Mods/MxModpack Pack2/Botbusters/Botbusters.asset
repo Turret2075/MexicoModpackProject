@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be1409438a6844eea96767966da7413b, type: 3}
+  m_Name: Botbusters
+  m_EditorClassIdentifier: 
+  teamNumber: 4635
+  teamName: Botbusters
+  robotImage: {fileID: 0}
+  mainRobot:
+    displayName: Botbusters
+    robotPrefab: {fileID: 1490241108649338249, guid: d064d843cf5dcbc48877b0884ba7e2a8,
+      type: 3}
+    mainMenuPrefab: {fileID: 8750433073630308522, guid: 1b0b58e3d7c373641b16c58f72671b8a,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 6326446558607576821, guid: 30ca47be8b7635c40aa8130301106037,
+      type: 3}
+    preloadGamePiece: {fileID: 0}
+    tutorialCards:
+    - {fileID: 5691849061746223032, guid: 6b38fad9414fde34491f808cedca9913, type: 3}
+    - {fileID: 6302425171053805029, guid: 1587901af2284db48b7c6412b88bda8e, type: 3}
+    - {fileID: 8624026791996306352, guid: 663ee2609555b244ab459ae79707d4be, type: 3}
+  alternateRobots: []

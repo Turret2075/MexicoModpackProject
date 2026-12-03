@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be1409438a6844eea96767966da7413b, type: 3}
+  m_Name: Lambot
+  m_EditorClassIdentifier: 
+  teamNumber: 3478
+  teamName: Lambot
+  robotImage: {fileID: 0}
+  mainRobot:
+    displayName: Lambot
+    robotPrefab: {fileID: 5375400974014459819, guid: 8fe70a5e7bb59304f9530be53f747571,
+      type: 3}
+    mainMenuPrefab: {fileID: 1457679981340396601, guid: c94083558cee1c743aef9a816f7b7938,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 4824614420122757710, guid: 2ac91cc64e2a54b41a4f3978e80a818a,
+      type: 3}
+    preloadGamePiece: {fileID: 0}
+    tutorialCards:
+    - {fileID: 6864740492222469282, guid: 1b69a41553a72234585140150ece77e7, type: 3}
+    - {fileID: 816878722490817304, guid: 212c4b435bbbdd34a82b7255da45501f, type: 3}
+    - {fileID: 6242820063739393501, guid: 8beb1c8c87125184e9de5f86efa58bce, type: 3}
+  alternateRobots: []

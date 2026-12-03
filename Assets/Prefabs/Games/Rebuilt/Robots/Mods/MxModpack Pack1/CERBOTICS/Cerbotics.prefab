@@ -23989,8 +23989,8 @@ MonoBehaviour:
   netHeight: 1.6
   restLengthScale: 1
   subSteps: 10
-  stretchCompliance: 0.0008
-  shearCompliance: 0.012
+  stretchCompliance: 0.01
+  shearCompliance: 0.12
   bendCompliance: 0.005
   damping: 0.01
   visualSmoothingIntensity: 0.5
