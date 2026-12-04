@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aff2b59de2c4a0c96d6b848990b46af, type: 3}
+  m_Name: VOLTEC
+  m_EditorClassIdentifier: 
+  teamNumber: 6647
+  teamName: VOLTEC
+  robotImage: {fileID: 21300000, guid: 8af4b0cdbc3c55f489ad1d8ddbc8a69a, type: 3}
+  mainRobot:
+    displayName: Kamikaze
+    robotPrefab: {fileID: 5060534743255372558, guid: a4726db1601160a4d93f6c1ead9f5108,
+      type: 3}
+    mainMenuPrefab: {fileID: 6118974837541150400, guid: a78b1e68eefefc9499399609ae62132a,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 7191995688738252378, guid: 6d5722d06cbd9374e8f27d314d847b59,
+      type: 3}
+    preloadGamePiece: {fileID: 2185987706872048638, guid: 970bdf84a203d9a4b8dc602974341a07,
+      type: 3}
+    tutorialCards:
+    - {fileID: 7393474406707883636, guid: 77b655b3012d6ac45a2e75631dd99908, type: 3}
+    - {fileID: 1112638583689813063, guid: ae7f547fd2bd34b4e97ca0054f3ab32d, type: 3}
+    - {fileID: 6572659539292523765, guid: 19070edc3da9cb64c8e604dc1cd2d715, type: 3}
+  alternateRobots:
+  - displayName: Perry
+    robotPrefab: {fileID: 5852100223982641095, guid: 44614d23265163b499fad807d11b31e3,
+      type: 3}
+    mainMenuPrefab: {fileID: 644287904154729252, guid: ca7f35e9559a16641913f407bba99f6d,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 1819385590057486305, guid: 96ade16bd0342fa419605801763b78c3,
+      type: 3}
+    preloadGamePiece: {fileID: 0}
+    tutorialCards:
+    - {fileID: 144407325382033728, guid: fdcf1c1cf74dd6043b0c55356e318fb8, type: 3}
+    - {fileID: 4159351918456403501, guid: 50190e95cc2aebe40aba1e6d5c91fc62, type: 3}
+    - {fileID: 7378427673294647965, guid: 5c072110ae4188b4eb2b2115066aae4f, type: 3}
+    autoClimbs: 0
+  autoClimbs: 0

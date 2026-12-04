@@ -8637,7 +8637,7 @@ MonoBehaviour:
   redSpawnPoints:
   - {fileID: 1686937160}
   - {fileID: 693219865}
-  robotOverride: {fileID: 0}
+  robotOverride: {fileID: 11400000, guid: 90708f9a7896b754c90aadc6869bcda5, type: 2}
   robotVersionId: 0
   gameYear: 2025
   gameType: 0
