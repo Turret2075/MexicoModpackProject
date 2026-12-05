@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 999179001d3555146aa94ec9069df323, type: 3}
   m_Name: L2Place
   m_EditorClassIdentifier: 
-  elevatorHeight: 12.25
+  elevatorHeight: 14.2
   armAngle: -20
   intakeAngle: -10

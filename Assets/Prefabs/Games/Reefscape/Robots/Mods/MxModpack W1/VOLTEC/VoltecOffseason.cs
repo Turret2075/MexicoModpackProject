@@ -17,7 +17,7 @@ using UnityEngine;
 
 namespace Prefabs.Reefscape.Robots.Mods.MexicoModpack._6647
 {
-    public class VoltecOffseason : ReefscapeRobotBase
+    public class VoltecOffseasonTest : ReefscapeRobotBase
     {
         [Header("Components")]
         [SerializeField] private GenericElevator elevator;
@@ -148,6 +148,7 @@ namespace Prefabs.Reefscape.Robots.Mods.MexicoModpack._6647
         private bool _pendingStowAfterAlgae;
         private float _algaeReleaseTime;
         private bool _returnToStowAfterAlgae;
+        private bool _startupStowPending;
 
         private ReefscapeSetpoints? _bufferedSetpoint;
         private bool bufferAlgeaState;
@@ -163,9 +164,10 @@ namespace Prefabs.Reefscape.Robots.Mods.MexicoModpack._6647
             arm.SetPid(armPid);
             groundIntake.SetPid(intakePid);
 
-            _elevatorTargetHeight = 0;
+            _elevatorTargetHeight = stow.elevatorHeight;
             _armTargetAngle = stow.armAngle;
             _intakeTargetAngle = stow.intakeAngle;
+            _startupStowPending = true;
 
             RobotGamePieceController.SetPreload(coralArmStowState);
             _coralController = RobotGamePieceController.GetPieceByName(ReefscapeGamePieceType.Coral.ToString());
@@ -364,10 +366,23 @@ namespace Prefabs.Reefscape.Robots.Mods.MexicoModpack._6647
             else if (CurrentSetpoint is ReefscapeSetpoints.Barge || LastSetpoint == ReefscapeSetpoints.Barge) DriveController.SetDriveMp(0.8f);
             else DriveController.SetDriveMp(1);
 
+            // Fase de inicio: mientras el driver no pida otro setpoint, el brazo se queda en la pose
+            // stow (no brinca a coralStow al llegar). En cuanto el driver pide cualquier otro setpoint,
+            // la fase termina y stow nunca vuelve a usarse; Stow pasa a coralStow / algaeStow como siempre.
+            if (_startupStowPending)
+            {
+                SetSetpoint(stow);
+
+                if (CurrentSetpoint != ReefscapeSetpoints.Stow)
+                {
+                    _startupStowPending = false;
+                }
+            }
+
             switch (CurrentSetpoint)
             {
                 case ReefscapeSetpoints.Stow:
-                    if (!_intakeSequenceRunning || _coralController.HasPiece())
+                    if (!_startupStowPending && (!_intakeSequenceRunning || _coralController.HasPiece()))
                     {
                         SetSetpoint(_algaeController.HasPiece() ? algaeStow : coralStow);
                     }

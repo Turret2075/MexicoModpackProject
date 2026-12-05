@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 999179001d3555146aa94ec9069df323, type: 3}
   m_Name: Stow
   m_EditorClassIdentifier: 
-  elevatorHeight: 35
-  armAngle: 90
+  elevatorHeight: 0
+  armAngle: -90
   intakeAngle: -10
