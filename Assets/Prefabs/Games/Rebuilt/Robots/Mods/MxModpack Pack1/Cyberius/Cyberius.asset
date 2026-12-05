@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be1409438a6844eea96767966da7413b, type: 3}
+  m_Name: Cyberius
+  m_EditorClassIdentifier: 
+  teamNumber: 6017
+  teamName: Cyberius
+  robotImage: {fileID: 0}
+  mainRobot:
+    displayName: Cyberius
+    robotPrefab: {fileID: 7528388658321976926, guid: 5ae7a26bdafcc854dacd77b630e8e836,
+      type: 3}
+    mainMenuPrefab: {fileID: 3261856900510965536, guid: 8329a6268ba5dee4ea488b43ac07c0ad,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 8604810353183544126, guid: ae0ffe7924ab81848aa3a987b0618bba,
+      type: 3}
+    preloadGamePiece: {fileID: 0}
+    tutorialCards:
+    - {fileID: 8505213234683976492, guid: 0e92c2343c0d74747a11b16743f309c9, type: 3}
+    - {fileID: 8841310015357966715, guid: a1fd5650216a325449544ee33645c54f, type: 3}
+    - {fileID: 6706608231712122563, guid: 0204364bd3af16341a44100ccec7f677, type: 3}
+  alternateRobots: []
