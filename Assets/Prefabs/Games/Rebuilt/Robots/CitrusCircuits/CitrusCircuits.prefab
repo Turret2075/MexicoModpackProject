@@ -18377,8 +18377,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1430365020206755650}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.477, z: -0.2881}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -18387,8 +18387,7 @@ Transform:
   - {fileID: 2131503587564664081}
   - {fileID: 2972940183965087571}
   - {fileID: 3461425792047697861}
-  - {fileID: 3966939311608891340}
-  m_Father: {fileID: 2805584053445956341}
+  m_Father: {fileID: 3966939311608891340}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1441313023261580177
 GameObject:
@@ -73032,7 +73031,8 @@ Transform:
   - {fileID: 2739971812111719157}
   - {fileID: 1897290131563023577}
   - {fileID: 1912358723791255637}
-  m_Father: {fileID: 2944940492547814309}
+  - {fileID: 2944940492547814309}
+  m_Father: {fileID: 2805584053445956341}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &6509305446755560118
 Rigidbody:
@@ -85189,7 +85189,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7065215172604193108}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.90370923, y: 0, z: 0, w: 0.4281467}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.16916, z: -0.30468}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -85200,7 +85200,7 @@ Transform:
   - {fileID: 4195530221362526742}
   - {fileID: 3079821509835434717}
   m_Father: {fileID: 2805584053445956341}
-  m_LocalEulerAnglesHint: {x: -129.3, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &8955166074078522234
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -90236,7 +90236,7 @@ Transform:
   - {fileID: 4409961409345842828}
   - {fileID: 4484772573210922495}
   - {fileID: 9008186036125987122}
-  - {fileID: 2944940492547814309}
+  - {fileID: 3966939311608891340}
   - {fileID: 8914557819544274190}
   - {fileID: 8525833593424801111}
   - {fileID: 6430966118735399284}

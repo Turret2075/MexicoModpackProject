@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   teamNumber: 6017
   teamName: Cyberius
-  robotImage: {fileID: 0}
+  robotImage: {fileID: 21300000, guid: 21669a0f36665f24a956b1276debc85c, type: 3}
   mainRobot:
     displayName: Cyberius
     robotPrefab: {fileID: 7528388658321976926, guid: 5ae7a26bdafcc854dacd77b630e8e836,
@@ -23,9 +23,11 @@ MonoBehaviour:
       type: 3}
     spawnSelectionPrefab: {fileID: 8604810353183544126, guid: ae0ffe7924ab81848aa3a987b0618bba,
       type: 3}
-    preloadGamePiece: {fileID: 0}
+    preloadGamePiece: {fileID: 2886892246794840118, guid: 96adc4350dc09d942b6bf56af73710ca,
+      type: 3}
     tutorialCards:
     - {fileID: 8505213234683976492, guid: 0e92c2343c0d74747a11b16743f309c9, type: 3}
     - {fileID: 8841310015357966715, guid: a1fd5650216a325449544ee33645c54f, type: 3}
     - {fileID: 6706608231712122563, guid: 0204364bd3af16341a44100ccec7f677, type: 3}
+    - {fileID: 6706608231712122563, guid: 9af85a3a77a3551459e78bbd5262f3cf, type: 3}
   alternateRobots: []
