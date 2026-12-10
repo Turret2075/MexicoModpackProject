@@ -56,6 +56,10 @@ public class VOLTEC : RebuiltRobotBase
     [SerializeField, Min(0f)] private float hoodAngleLockTolerance = 0.1f;
     [Tooltip("How long all shot readiness checks must remain true before feeding.")]
     [SerializeField, Min(0f)] private float feedReadyDebounceTime = 0.06f;
+    [Tooltip("Seconds the shooter must stay at target speed and aligned before the feed starts. Lets the flywheel settle so the first fuel doesn't come out as one burst.")]
+    [SerializeField, Min(0f)] private float shooterSpinUpSettleTime = 0.3f;
+    [Tooltip("Seconds for the uptake and floor to ramp from 0 to full speed once feeding starts. Avoids over-feeding the drum.")]
+    [SerializeField, Min(0f)] private float feedRampTime = 0.25f;
     [Tooltip("Reverse speed on the uptake when feeding stops, to back fuel off the flywheel. 0 disables.")]
     [SerializeField, Min(0f)] private float uptakeBackoffRpm = 15f;
     [Tooltip("Reverse speed on the floor when feeding stops. 0 disables.")]
@@ -83,6 +87,7 @@ public class VOLTEC : RebuiltRobotBase
     private bool hoodLocked;
     private float feedReadyTimer;
     private bool feedLatched;
+    private float feedRamp;
     private bool _wantsShooting;
     private RebuiltAutoAimController aim;
     private Rigidbody robotRigidbody;
@@ -101,6 +106,9 @@ public class VOLTEC : RebuiltRobotBase
         targetHoodAngle = 0f;
         intakeDeployed = false;
         _wantsShooting = false;
+        feedLatched = false;
+        feedReadyTimer = 0f;
+        feedRamp = 0f;
 
         if (!TryGetComponent(out aim))
         {
@@ -136,7 +144,7 @@ public class VOLTEC : RebuiltRobotBase
         else
         {
             targetIntakeAngle = intakeDeployedAngle;
-            intakeRollers.SetRpm(WantsToShoot() ? intakeShootingRpm : (IntakeAction ? intakeRpm : intakeRpm / 5f));
+            intakeRollers.SetRpm(IntakeAction ? intakeRpm : (WantsToShoot() ? intakeShootingRpm : intakeRpm / 5f));
         }
 
         if (RobotSpecial2)
@@ -224,7 +232,7 @@ public class VOLTEC : RebuiltRobotBase
         }
 
         feedReadyTimer += Time.fixedDeltaTime;
-        if (feedReadyTimer >= feedReadyDebounceTime)
+        if (feedReadyTimer >= Mathf.Max(feedReadyDebounceTime, shooterSpinUpSettleTime))
         {
             feedLatched = true;
         }
@@ -234,6 +242,9 @@ public class VOLTEC : RebuiltRobotBase
 
     private void SetFeedRollers(bool feeding)
     {
+        float rampStep = feedRampTime > 0f ? Time.fixedDeltaTime / feedRampTime : 1f;
+        feedRamp = Mathf.MoveTowards(feedRamp, feeding ? 1f : 0f, rampStep);
+
         if (RobotSpecial2)
         {
             uptakeRollers.SetRpm(-uptakeRpm / 2f);
@@ -241,8 +252,8 @@ public class VOLTEC : RebuiltRobotBase
         }
         else if (feeding)
         {
-            uptakeRollers.SetRpm(uptakeRpm);
-            floorRollers.SetRpm(floorRpm);
+            uptakeRollers.SetRpm(uptakeRpm * feedRamp);
+            floorRollers.SetRpm(floorRpm * feedRamp);
         }
         else
         {
@@ -255,6 +266,7 @@ public class VOLTEC : RebuiltRobotBase
     {
         feedLatched = false;
         feedReadyTimer = 0f;
+        feedRamp = 0f;
         shooterRollers.SetRpm(0f);
         hoodRollers.SetRpm(0f);
         SetFeedRollers(false);

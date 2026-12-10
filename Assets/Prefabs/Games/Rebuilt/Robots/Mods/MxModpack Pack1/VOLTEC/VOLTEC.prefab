@@ -32002,7 +32002,7 @@ MonoBehaviour:
   - model: {fileID: 4081961703322615302}
     jointAxis: 1
     reversed: 0
-    multiplier: 0
+    multiplier: 1
   rollerSound: {fileID: 0}
   playbackSpeed: 1
   pitchMultiplier: 0.0005
@@ -48701,7 +48701,7 @@ MonoBehaviour:
   - model: {fileID: 2370024413262922395}
     jointAxis: 1
     reversed: 0
-    multiplier: 0
+    multiplier: 1
   rollerSound: {fileID: 8300000, guid: d5c397cc9cf59bb438b6e5a30d88a98d, type: 3}
   playbackSpeed: 1
   pitchMultiplier: 0.0005
@@ -50086,6 +50086,8 @@ MonoBehaviour:
   hoodAngleTolerance: 0.5
   hoodAngleLockTolerance: 0
   feedReadyDebounceTime: 0.08
+  shooterSpinUpSettleTime: 0.3
+  feedRampTime: 0.25
   uptakeBackoffRpm: 0
   floorBackoffRpm: 0
   hoodAngleLimits: {x: 0, y: 40}
@@ -51784,7 +51786,7 @@ MonoBehaviour:
   - model: {fileID: 6220342140869405211}
     jointAxis: 1
     reversed: 0
-    multiplier: 0
+    multiplier: 1
   rollerSound: {fileID: 0}
   playbackSpeed: 1
   pitchMultiplier: 0.0005

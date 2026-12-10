@@ -30,6 +30,19 @@ MonoBehaviour:
     - {fileID: 4398047768580872454, guid: b4ec9957925fbf34da7f45eb883240a4, type: 3}
     - {fileID: 3842083639759534020, guid: 529ac1b4d26878a448e7d159165c13ff, type: 3}
   alternateRobots:
+  - displayName: Rollout OG
+    robotPrefab: {fileID: 8241696595717299824, guid: 76be02c622773bd4ebbddbd657e5f885,
+      type: 3}
+    mainMenuPrefab: {fileID: 8242021361597439089, guid: bf85db32d2e055a41b82eae9ebe4f284,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 6541767630214258105, guid: 471c74a8d3a1fb4489424d474758e361,
+      type: 3}
+    preloadGamePiece: {fileID: 2886892246794840118, guid: 96adc4350dc09d942b6bf56af73710ca,
+      type: 3}
+    tutorialCards:
+    - {fileID: 1779965574049076787, guid: cf7fc6a4f657a3f4abc19c62683030c9, type: 3}
+    - {fileID: 4398047768580872454, guid: ac5f453203d012c4890bf8fb60709937, type: 3}
+    - {fileID: 3842083639759534020, guid: 0dedec8f0c014fb438492514757ca931, type: 3}
   - displayName: Reroll
     robotPrefab: {fileID: 4595588402737323329, guid: 529df5d0f2e59fa4da776f300a1bff98,
       type: 3}
