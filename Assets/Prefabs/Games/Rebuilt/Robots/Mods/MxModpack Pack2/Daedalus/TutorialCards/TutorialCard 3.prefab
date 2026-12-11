@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &4760404505195086907
+--- !u!1001 &5070844292891685114
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -21,8 +21,16 @@ PrefabInstance:
     - target: {fileID: 6000603204863370303, guid: 4f6390b7332e92b43aee0cf7f4734f72,
         type: 3}
       propertyPath: m_text
-      value: Daedalus tutorial tip 3
+      value: 'Use Robot Special 2 to retract the intake
+
+'
       objectReference: {fileID: 0}
+    - target: {fileID: 6718568964111546190, guid: 4f6390b7332e92b43aee0cf7f4734f72,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: a009d09f223c0f14ca8acd3fd36e8151,
+        type: 3}
     - target: {fileID: 7647712989278884331, guid: 4f6390b7332e92b43aee0cf7f4734f72,
         type: 3}
       propertyPath: m_Pivot.x
@@ -56,7 +64,7 @@ PrefabInstance:
     - target: {fileID: 7647712989278884331, guid: 4f6390b7332e92b43aee0cf7f4734f72,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 325
+      value: 235
       objectReference: {fileID: 0}
     - target: {fileID: 7647712989278884331, guid: 4f6390b7332e92b43aee0cf7f4734f72,
         type: 3}

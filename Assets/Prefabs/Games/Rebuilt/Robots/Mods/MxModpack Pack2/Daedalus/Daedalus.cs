@@ -53,8 +53,13 @@ public class Daedalus : RebuiltRobotBase
 
     [Header("Shooter Values")]
     [SerializeField] private float indexerRpm = 2000f;
-    [SerializeField] private float turretErrorTolerance = 2f;
-    [SerializeField] private float hoodErrorTolerance = 1.5f;
+    [Header("Tolerancias (Botbusters: AZ / NZ)")]
+    [Tooltip("Error máximo de la torreta en grados para disparar en zona de alianza.")]
+    [SerializeField, Min(0f)] private float turretToleranceAZ = 15f;
+    [Tooltip("Error máximo de la torreta en grados para pasar desde la zona neutral.")]
+    [SerializeField, Min(0f)] private float turretToleranceNZ = 25f;
+    [SerializeField, Min(0f)] private float hoodToleranceAZ = 0.5f;
+    [SerializeField, Min(0f)] private float hoodToleranceNZ = 1.25f;
     [SerializeField] private Vector2 hoodAngleLimits = new(0f, 35f);
     [SerializeField] private float manualShotRpm = 2000f;
     [SerializeField] private float manualHoodAngle = 25f;
@@ -73,7 +78,8 @@ public class Daedalus : RebuiltRobotBase
 
     [Header("Shoot On The Move")]
     [SerializeField] private bool enableShootOnMove = true;
-    [SerializeField] private float velocityDampeningValue;
+    [Tooltip("Suavizado de la velocidad para el lead. Botbusters: 0.9.")]
+    [SerializeField, Range(0f, 1f)] private float velocityDampeningValue = 0.9f;
 
     [Header("Dye Rotor Values")]
     [SerializeField] private JointAxis dyeRotorAxis = JointAxis.Y;
@@ -84,7 +90,11 @@ public class Daedalus : RebuiltRobotBase
     [Header("Intake Values")]
     [SerializeField] private JointAxis intakeAxis = JointAxis.X;
     [SerializeField] private float intakeExtension;
+    [Tooltip("Posición del riel con el intake guardado. Tecdroid usa 0.07. Default 0 = comportamiento anterior.")]
+    [SerializeField] private float intakeRetractedExtension = 0f;
     [SerializeField] private float intakeRpm;
+    [Tooltip("Velocidad del intake roller mientras se dispara y INTAKE no está presionado (como Cerbotics). 0 = parado.")]
+    [SerializeField] private float intakingRpm = 1500f;
 
     [Header("Kicker Bar Values")]
     [SerializeField] private JointAxis kickerBarAxis = JointAxis.X;
@@ -100,13 +110,6 @@ public class Daedalus : RebuiltRobotBase
     [Header("Reverse")]
     [Tooltip("Velocidad de reversa de todos los rollers mientras se mantiene el botón de reversa.")]
     [SerializeField] private float reverseRollerRpm = 1500f;
-
-    [Header("Auto Jostle")]
-    [SerializeField] private float autoJostleStartDelay = 1f;
-    [SerializeField] private float autoJostleStowDwell = 0.12f;
-    [SerializeField] private float autoJostleDeployDwell = 0.15f;
-    [Tooltip("Share of the intake's travel each agitation stroke pulls back. 1 = all the way in.")]
-    [SerializeField, Range(0f, 1f)] private float autoJostleStroke = 0.4f;
 
     [Header("LEDs")]
     [SerializeField] private Renderer[] ledStrips;
@@ -136,11 +139,6 @@ public class Daedalus : RebuiltRobotBase
     private bool feedEnabled;
     private bool kickerDeployed;
     private bool reversing;
-    private float autoJostleTimer;
-    private bool autoJostleOut;
-    private float autoJostleShootStartTime = -1f;
-    private bool autoJostleActive;
-    private bool autoJostleRememberedDeployed;
     private Rigidbody robotRigidbody;
     private Vector3 smoothedVelocity;
 
@@ -182,7 +180,7 @@ public class Daedalus : RebuiltRobotBase
         passZoneFlywheelInterpolation.Initialize(this);
         passZoneHoodInterpolation.Initialize(this);
 
-        targetHoodAngle = 0f;
+        targetHoodAngle = hoodIdleAngle;
         intakeDeployed = false;
         kickerDeployed = false;
         reversing = false;
@@ -230,11 +228,12 @@ public class Daedalus : RebuiltRobotBase
         kickerVisual.SetPositionAndRotation(transform.TransformPoint(kickerFilteredPos), transform.rotation * kickerFilteredRot);
     }
 
+    // Igual que Botbusters: velocidad lineal del chasis suavizada. GetPointVelocity metía la rotación
+    // del chasis en el lead, y el hood y la torreta se movían solos al girar.
     private void handleDampedVelocity()
     {
-        Vector3 turretVelocity = robotRigidbody.GetPointVelocity(hoodRollers.transform.position);
-        float blend = velocityDampeningValue > 0f ? velocityDampeningValue : 1f;
-        smoothedVelocity = Vector3.Lerp(smoothedVelocity, turretVelocity, blend);
+        if (robotRigidbody == null) return;
+        smoothedVelocity = Vector3.Lerp(robotRigidbody.velocity, smoothedVelocity, velocityDampeningValue);
     }
 
     private void UpdatePids()
@@ -266,11 +265,6 @@ public class Daedalus : RebuiltRobotBase
 
     private void Shooter()
     {
-        RebuiltInterpolation flywheelInterpolation = GetActiveFlywheelInterpolation();
-        RebuiltInterpolation hoodInterpolation = GetActiveHoodInterpolation();
-        float shooterSpeed = flywheelInterpolation.Interpolate();
-        float shooterAngle = hoodInterpolation.Interpolate();
-
         if (!WantsToShoot())
         {
             feedEnabled = false;
@@ -278,6 +272,9 @@ public class Daedalus : RebuiltRobotBase
             targetHoodAngle = Mathf.Clamp(hoodIdleAngle, hoodAngleLimits.x, hoodAngleLimits.y);
             return;
         }
+
+        RebuiltInterpolation flywheelInterpolation = GetActiveFlywheelInterpolation();
+        RebuiltInterpolation hoodInterpolation = GetActiveHoodInterpolation();
 
         // Trinchera (Botbusters): el shooter va en reversa, el hood baja y no se alimenta, aunque sea manual.
         if (TurretUnderTrench())
@@ -308,6 +305,9 @@ public class Daedalus : RebuiltRobotBase
         }
 
         SetInterpolationTarget();
+
+        float shooterSpeed = flywheelInterpolation.Interpolate();
+        float shooterAngle = hoodInterpolation.Interpolate();
 
         shooterRollers.SetRpm(shooterSpeed);
         hoodRollers.SetRpm(shooterSpeed * shooterToHoodReduction);
@@ -340,6 +340,7 @@ public class Daedalus : RebuiltRobotBase
 
     private void UpdateJoints()
     {
+        // INTAKE abre el cajón y se queda abierto hasta RobotSpecial2.
         if (IntakeAction)
         {
             intakeDeployed = true;
@@ -351,14 +352,13 @@ public class Daedalus : RebuiltRobotBase
             kickerDeployed = true;
         }
 
+        // RobotSpecial2 colapsa el intake.
         if (RobotSpecial2)
         {
             intakeDeployed = false;
-            autoJostleActive = false;
-            autoJostleRememberedDeployed = false;
         }
 
-        UpdateAutoJostle();
+        UpdateTurretJam();
 
         float rotorVelocity;
         if (ReverseAction)
@@ -379,12 +379,20 @@ public class Daedalus : RebuiltRobotBase
 
     }
 
+    // Intake roller: intakeRpm con INTAKE; intakingRpm al disparar sin INTAKE (como Cerbotics); si no, parado.
     private void IntakeRollers()
     {
         if (IntakeAction)
         {
             intakeRollers.SetRpm(intakeRpm);
             kickerRollers.SetRpm(kickerRollerRpm);
+            return;
+        }
+
+        if (WantsToShoot())
+        {
+            intakeRollers.SetRpm(intakingRpm);
+            kickerRollers.Stop();
             return;
         }
 
@@ -488,68 +496,17 @@ public class Daedalus : RebuiltRobotBase
         turretJammed = turretJamTimer >= turretJamSeconds;
     }
 
-    private void UpdateAutoJostle()
-    {
-        bool actuallyShooting = WantsToShoot() && shooterRollers.AtSpeed() && HoodReady() && (ManualShoot || TurretReady());
-        if (actuallyShooting)
-        {
-            if (autoJostleShootStartTime < 0f)
-            {
-                autoJostleShootStartTime = Time.time;
-            }
-        }
-        else
-        {
-            autoJostleShootStartTime = -1f;
-        }
-
-        UpdateTurretJam();
-        bool jostleEnabled = (actuallyShooting || turretJammed) && !IntakeAction && !RobotSpecial2 && (intakeDeployed || autoJostleActive) && Time.time - autoJostleShootStartTime >= autoJostleStartDelay;
-
-        if (jostleEnabled)
-        {
-            if (!autoJostleActive)
-            {
-                autoJostleActive = true;
-                autoJostleRememberedDeployed = intakeDeployed;
-                intakeDeployed = true;
-                autoJostleTimer = 0f;
-                autoJostleOut = true;
-            }
-
-            autoJostleTimer += Time.fixedDeltaTime;
-            float dwell = autoJostleOut ? autoJostleDeployDwell : autoJostleStowDwell;
-            if (autoJostleTimer >= dwell)
-            {
-                autoJostleTimer = 0f;
-                autoJostleOut = !autoJostleOut;
-            }
-        }
-        else
-        {
-            if (autoJostleActive)
-            {
-                intakeDeployed = autoJostleRememberedDeployed;
-            }
-            autoJostleActive = false;
-            autoJostleTimer = 0f;
-            autoJostleOut = false;
-        }
-    }
-
+    // Prioridad: RobotSpecial2 retrae por encima de INTAKE. Si no, cajón abierto si INTAKE está presionado
+    // o si está desplegado y no se está disparando. Al disparar sin INTAKE, el cajón se retrae.
     private float GetIntakeTarget()
     {
-        if (autoJostleActive)
+        if (RobotSpecial2)
         {
-            return autoJostleOut ? intakeExtension : intakeExtension * (1f - autoJostleStroke);
+            return intakeRetractedExtension;
         }
 
-        if (!intakeDeployed)
-        {
-            return 0f;
-        }
-
-        return intakeExtension;
+        bool open = IntakeAction || (intakeDeployed && !WantsToShoot());
+        return open ? intakeExtension : intakeRetractedExtension;
     }
 
     private void UpdateDriveSpeed()
@@ -655,12 +612,14 @@ public class Daedalus : RebuiltRobotBase
 
     private bool TurretReady()
     {
-        return !turret.IsWrapping() && Mathf.Abs(turret.GetError()) <= turretErrorTolerance;
+        float tolerance = IsPassShot() ? turretToleranceNZ : turretToleranceAZ;
+        return !turret.IsWrapping() && Mathf.Abs(turret.GetError()) <= tolerance;
     }
 
     private bool HoodReady()
     {
-        return Mathf.Abs(Mathf.DeltaAngle(hoodJoint.GetAngle(), targetHoodAngle)) <= hoodErrorTolerance;
+        float tolerance = IsPassShot() ? hoodToleranceNZ : hoodToleranceAZ;
+        return Mathf.Abs(Mathf.DeltaAngle(hoodJoint.GetAngle(), targetHoodAngle)) <= tolerance;
     }
 
     private bool TurretUnderTrench()
@@ -668,8 +627,12 @@ public class Daedalus : RebuiltRobotBase
         return UnderTrench(turret.transform, trenchClearance);
     }
 
+    // Como Botbusters: al soltar el disparo el shooter y el hood se paran. Si no, el flywheel sigue girando
+    // y el sonido del shooter queda pegado hasta que se usa reversa (que sí los para).
     private void StopShooter()
     {
+        shooterRollers.SetRpm(0f);
+        hoodRollers.SetRpm(0f);
         StopIndexers();
     }
 }

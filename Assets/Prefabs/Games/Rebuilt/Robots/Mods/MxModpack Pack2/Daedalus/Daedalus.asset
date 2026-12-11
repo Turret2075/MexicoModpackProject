@@ -14,18 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   teamNumber: 7102
   teamName: Daedalus
-  robotImage: {fileID: 0}
+  robotImage: {fileID: 21300000, guid: 4f596f3e5d7b63e46bd1f3d2d5f44a2d, type: 3}
   mainRobot:
-    displayName: Daedalus
+    displayName: DaedalusTide
     robotPrefab: {fileID: 500406385601514978, guid: 021d57118b6bd234ca152c78829d1594,
       type: 3}
     mainMenuPrefab: {fileID: 7253881439648027118, guid: b25473ab59b044148a66ca61ddb9ec39,
       type: 3}
     spawnSelectionPrefab: {fileID: 1905745834355035243, guid: 18bb7eeb28c313f4b9d9eec9065b7f3e,
       type: 3}
-    preloadGamePiece: {fileID: 0}
+    preloadGamePiece: {fileID: 2886892246794840118, guid: 96adc4350dc09d942b6bf56af73710ca,
+      type: 3}
     tutorialCards:
-    - {fileID: 399291336429886480, guid: 95011aa3cb625ba4682f706d7ef8fdb7, type: 3}
-    - {fileID: 1040628907301631209, guid: 3193ce1c8bb4e6f4faf6a51dcd3a11e0, type: 3}
-    - {fileID: 6439496621630411266, guid: 7c4588e100e93194c940b3f4895fd4ce, type: 3}
+    - {fileID: 8505213234683976492, guid: 0a53ad4fdfa3cdc4f8d513d1a3823cf1, type: 3}
+    - {fileID: 8841310015357966715, guid: ddb3cefc84d6d824fa64f9bb22ea22a5, type: 3}
+    - {fileID: 6706608231712122563, guid: a1cbed8f22ef9194aa2896cd3357cbd5, type: 3}
+    - {fileID: 6706608231712122563, guid: 805e073055bff8e449cc036940c494b7, type: 3}
   alternateRobots: []
