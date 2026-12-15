@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be1409438a6844eea96767966da7413b, type: 3}
+  m_Name: ABTOMAT
+  m_EditorClassIdentifier: 
+  teamNumber: 3480
+  teamName: ABTOMAT
+  robotImage: {fileID: 0}
+  mainRobot:
+    displayName: ABTOMAT
+    robotPrefab: {fileID: 3211540084069121410, guid: 9891abb5ef110f34f905687e734f21f6,
+      type: 3}
+    mainMenuPrefab: {fileID: 2644069149767458815, guid: 979351692a5f268438979b73fb050aae,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 2166620011840784145, guid: 9e25cade97616804f9076bfe0f8679b8,
+      type: 3}
+    preloadGamePiece: {fileID: 0}
+    tutorialCards:
+    - {fileID: 4854016309048120055, guid: 1c34c1b87467e9d4ab424f99afaa7121, type: 3}
+    - {fileID: 5366285158192342476, guid: 4eabf7f39a04bd546958cfe0c9c69586, type: 3}
+    - {fileID: 6279395659168872139, guid: 2d0761809add4504bac833cf06d53937, type: 3}
+  alternateRobots: []

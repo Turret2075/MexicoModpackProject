@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be1409438a6844eea96767966da7413b, type: 3}
+  m_Name: Cabots
+  m_EditorClassIdentifier: 
+  teamNumber: 6896
+  teamName: Cabots
+  robotImage: {fileID: 21300000, guid: c9d2ae4b7a7694643819a681c2d2de08, type: 3}
+  mainRobot:
+    displayName: Cabots
+    robotPrefab: {fileID: 5657485401269785772, guid: b00aec0ef66ade24da20726a2066d634,
+      type: 3}
+    mainMenuPrefab: {fileID: 8181531631360765877, guid: d9dc2423eee44d449a20396eb5031129,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 7346307638168437928, guid: 55f72445c69d08b498454d71024590ca,
+      type: 3}
+    preloadGamePiece: {fileID: 2886892246794840118, guid: 96adc4350dc09d942b6bf56af73710ca,
+      type: 3}
+    tutorialCards:
+    - {fileID: 7268485262078513959, guid: 15f1d5f452a32b84f823132b2b205820, type: 3}
+    - {fileID: 465642417889759844, guid: 8d110d95682e56d4dbe5e73e0703aa02, type: 3}
+    - {fileID: 7274807508850861158, guid: d205aea7433e48a4793071caddf4088c, type: 3}
+  alternateRobots: []

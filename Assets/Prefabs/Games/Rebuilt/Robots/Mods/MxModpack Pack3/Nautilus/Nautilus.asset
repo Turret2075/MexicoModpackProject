@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be1409438a6844eea96767966da7413b, type: 3}
+  m_Name: Nautilus
+  m_EditorClassIdentifier: 
+  teamNumber: 4010
+  teamName: Nautilus
+  robotImage: {fileID: 0}
+  mainRobot:
+    displayName: Nautilus
+    robotPrefab: {fileID: 7655479975529713918, guid: 4576d913057230e4f81db6f68b684ce0,
+      type: 3}
+    mainMenuPrefab: {fileID: 499916781112408924, guid: 08ad817393b267447b2c5f2c74c4f089,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 4173879033615730238, guid: 0ec49f9b3a4f0fc4495c80acfeb58df7,
+      type: 3}
+    preloadGamePiece: {fileID: 0}
+    tutorialCards:
+    - {fileID: 735417828405505208, guid: 53ad80f28492166438e169d69ae279f1, type: 3}
+    - {fileID: 6446075059464522834, guid: ffb873f61b3e70c42a4a292f81329331, type: 3}
+    - {fileID: 3467318053655507284, guid: 15e9b5fed783b924b9c2b26fa107869b, type: 3}
+  alternateRobots:
+  - displayName: Bestia
+    robotPrefab: {fileID: 8487059016917769345, guid: 7c030a65046e15e45bd3967172e4f625,
+      type: 3}
+    mainMenuPrefab: {fileID: 1828930467160501464, guid: a7cdd122996a9824c95d23b45f621869,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 2010733559895664448, guid: 7f42c7fbb4bb3334eb28285b91645d49,
+      type: 3}
+    preloadGamePiece: {fileID: 0}
+    tutorialCards:
+    - {fileID: 7031330912638672002, guid: 5beced7554ab4c4449b6f1a5f0a1da31, type: 3}
+    - {fileID: 3261821357441932105, guid: 5ec12011c16b9e040bbecc858f3ced92, type: 3}
+    - {fileID: 280593108950041688, guid: f37821320fb50054396303c0a5d7a409, type: 3}

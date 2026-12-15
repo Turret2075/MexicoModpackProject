@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e031b48ae5c148f090b1cba3d1097ada, type: 3}
+  m_Name: Cabots
+  m_EditorClassIdentifier: 
+  modpackName: Cabots
+  modpackVersion: 1.0.0
+  authorName: Mario arvizu & Turret2075
+  description: Cabots 2026 Robot
+  thumbnail: {fileID: 21300000, guid: e657613a2d71e43479fbad651b092813, type: 3}
+  robots:
+  - {fileID: 11400000, guid: 5a700c89de8909e448bba62b03aa58a7, type: 2}

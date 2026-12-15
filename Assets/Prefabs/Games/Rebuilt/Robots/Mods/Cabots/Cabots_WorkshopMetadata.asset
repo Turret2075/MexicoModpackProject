@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01ffd97bda344b518d04b8600ee71ef6, type: 3}
+  m_Name: Cabots_WorkshopMetadata
+  m_EditorClassIdentifier: 
+  modpack: {fileID: 11400000, guid: c4dffdc0d9b87e146afb6249e9252e32, type: 2}
+  title: Cabots
+  description: Cabots 2026 Robot
+  previewImage: {fileID: 2800000, guid: e657613a2d71e43479fbad651b092813, type: 3}
+  tags:
+  - Mexico
+  - Rebuilt
+  - Turret
+  - Individual Team
+  visibility: 0
+  publishedFileId: 3856472577
+  autoBumpPatchOnBuild: 0

@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be1409438a6844eea96767966da7413b, type: 3}
+  m_Name: TitaniumRams
+  m_EditorClassIdentifier: 
+  teamNumber: 5959
+  teamName: Titanium Rams
+  robotImage: {fileID: 0}
+  mainRobot:
+    displayName: Titanium Rams
+    robotPrefab: {fileID: 3396716068323187109, guid: 93a281d319fb5f0469bfc6294fed4e95,
+      type: 3}
+    mainMenuPrefab: {fileID: 4897422122911088912, guid: b9a33de81a028c54b894967d605a4385,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 2463524977470466475, guid: 73cf312352844b643a8c04aba15372f2,
+      type: 3}
+    preloadGamePiece: {fileID: 0}
+    tutorialCards:
+    - {fileID: 462823044532813092, guid: d230717bd9bb3a54bbcda67b0bc58496, type: 3}
+    - {fileID: 8800644333181149172, guid: 53da50bda08f1c345ba9d7dbc4ef22ae, type: 3}
+    - {fileID: 8985531327185316435, guid: c1657a33ed673df4887344151f14bcb8, type: 3}
+  alternateRobots:
+  - displayName: Kernel Patch
+    robotPrefab: {fileID: 4305382524495554756, guid: 50915d33d8e6772448685cfce09a9368,
+      type: 3}
+    mainMenuPrefab: {fileID: 5826317388077650382, guid: b0cf502e569f5bf408ca8acf85f2d2aa,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 4743022138401109231, guid: 8652eeef6de6e5b458a12675601ce457,
+      type: 3}
+    preloadGamePiece: {fileID: 0}
+    tutorialCards:
+    - {fileID: 3996338532441053202, guid: fd6682f7dae3d904eb2fdb9edf6a6ac5, type: 3}
+    - {fileID: 7686689636917761469, guid: 0daac02a141205c44942ba5a591cb90c, type: 3}
+    - {fileID: 4185962196378260627, guid: df88fa12f4dad6641860bf62feaf6f59, type: 3}
+  - displayName: Kernel PANIC!
+    robotPrefab: {fileID: 6831173478109285323, guid: 258bb716e9281e944a8f734100953518,
+      type: 3}
+    mainMenuPrefab: {fileID: 2946122871234700019, guid: 28dce1b05d5e3f048af855f32de9cab0,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 5500910205225323452, guid: 841e9c6d934ae3e45bb9d000706c16bd,
+      type: 3}
+    preloadGamePiece: {fileID: 0}
+    tutorialCards:
+    - {fileID: 5359060096450975197, guid: d2f6f726cfa3d5644abef6046310c0cd, type: 3}
+    - {fileID: 6897766994628189572, guid: e09955173ae9eb1499bd27fcbeafed9d, type: 3}
+    - {fileID: 7626429209088535248, guid: cfa388106ff816449a7d2394340b7d57, type: 3}
