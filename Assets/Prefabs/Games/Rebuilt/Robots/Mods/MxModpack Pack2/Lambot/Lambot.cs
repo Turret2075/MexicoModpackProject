@@ -8,11 +8,11 @@ using UnityEngine;
 
 public class Lambot : RebuiltTurretRobot
 {
+    // Torreta: lógica de DualTurretWrapper (Ratchet / 1706) con una sola torreta.
     // Intake: pivote de Botbusters con agitación y special de colapso (RobotSpecial2).
-    // Torreta: una sola GenericTurret, tolerancias y tracking de Ratchet.
     // Spindexer: rodillos de Ratchet, un solo grupo. Solo se mueve mientras dispara.
-    // Uptake: feeder de Botbusters. Hood: pivote de Botbusters.
-    // Sin hopper (pasivo, no se declara).
+    // Uptake: frontal y trasero serializados, misma velocidad y espejeada.
+    // Hood: eje Z como Ratchet. Sin hopper.
 
     private enum FeedMode { Idle, Waiting, Feeding }
 
@@ -34,10 +34,12 @@ public class Lambot : RebuiltTurretRobot
 
     [Header("PIDS")]
     [SerializeField] private PidConstants turretPidConstants;
+    [Tooltip("PID de torreta mientras da la vuelta (wrapping), como Ratchet.")]
+    [SerializeField] private PidConstants turretWrappingPidConstants;
     [SerializeField] private PidConstants intakePidConstants;
     [SerializeField] private PidConstants hoodPidConstants;
-    [Tooltip("Eje de giro del hood. Ratchet usa Z; el código tenía X. Probar Z si el hood no llega al objetivo.")]
-    [SerializeField] private JointAxis hoodAxis = JointAxis.X;
+    [Tooltip("Eje de giro del hood. Ratchet usa Z.")]
+    [SerializeField] private JointAxis hoodAxis = JointAxis.Z;
 
     [Header("Alliance Zone Interpolation")]
     [SerializeField] private RebuiltInterpolation allianceZoneFlywheelInterpolation;
@@ -46,6 +48,10 @@ public class Lambot : RebuiltTurretRobot
     [Header("Neutral Zone Interpolation (pases)")]
     [SerializeField] private RebuiltInterpolation neutralZoneFlywheelInterpolation;
     [SerializeField] private RebuiltInterpolation neutralZoneHoodInterpolation;
+
+    [Header("Turret (Ratchet)")]
+    [SerializeField] private float passWallBiasScalar = 1f;
+    [SerializeField] private Vector2 passFieldWallZLimits = new(-4.105f, 4.105f);
 
     [Header("Intake Values")]
     [Tooltip("Ángulo del pivote con el intake abajo.")]
@@ -77,7 +83,11 @@ public class Lambot : RebuiltTurretRobot
     [Header("Uptake Values")]
     [SerializeField] private float uptakeRpm = 2000f;
 
-
+    [Header("Reverse Feeding (RobotSpecial1)")]
+    [Tooltip("RPM del uptake en reversa. El frontal gira a -valor y el trasero a +valor.")]
+    [SerializeField] private float uptakeReverseRpm = 2000f;
+    [Tooltip("RPM de reversa del spindexer (ReverseOverride). Independiente del reverse de idle.")]
+    [SerializeField] private float indexerReverseOverrideRpm = 1000f;
 
     [Header("Shooter Values")]
     [SerializeField] private float manualShotRpm = 2000f;
@@ -101,7 +111,7 @@ public class Lambot : RebuiltTurretRobot
 
     [Header("Drive (shoot on the move)")]
     [SerializeField, Range(0f, 1f)] private float velocityDampeningValue = 0.9f;
-    [SerializeField, Range(0f, 1f)] private float shootingDriveMultiplier = 0.12f;
+    [SerializeField, Range(0f, 1f)] private float shootingDriveMultiplier = 0.3f;
     [SerializeField, Range(0f, 1f)] private float shootingTurnMultiplier = 0.2f;
     [SerializeField, Range(0f, 1f)] private float passDriveMultiplier = 0.6f;
     [SerializeField, Range(0f, 1f)] private float passTurnMultiplier = 0.3f;
@@ -115,12 +125,17 @@ public class Lambot : RebuiltTurretRobot
     private bool intakeAgitatingToB;
     private float intakePidDefaultMax;
     private float agitateDwellTimer;
-    private Vector3 smoothedFieldVelocity;
+    private Vector3 turretSmoothedVel;
+    private Vector3 turretLastVel;
+    private float turretTof;
     private float desiredFlywheelRpm;
     private float desiredHoodAngle;
     private bool passMode;
     private bool shootingNow;
     private FeedMode feedMode = FeedMode.Idle;
+
+    // Botón de reversa de alimentación: RobotSpecial1 (Daedalus lo usa como reversa; Lambot usa RobotSpecial2 para el intake).
+    private bool ReverseFeedingAction => RobotSpecial;
 
     protected override void Init()
     {
@@ -129,7 +144,7 @@ public class Lambot : RebuiltTurretRobot
 
         turret.Initialize(this);
         turret.SetPid(turretPidConstants);
-        // Igual que Botbusters: la torreta siempre rastrea el objetivo (hub o pase).
+        // Igual que Ratchet: la torreta siempre rastrea el objetivo.
         turret.SetTrackContinuously(true);
 
         intakePivot.SetPid(intakePidConstants);
@@ -156,20 +171,24 @@ public class Lambot : RebuiltTurretRobot
         Scheduler.AddLateRecursive(UpdatePids);
     }
 
-    // Sin swmRef: el shoot on the move lo hace GetLeadTarget con rb.velocity y los tiempos de vuelo.
+    // Sin swmRef: el shoot on the move lo hace la velocidad del punto de la torreta, como Ratchet.
     protected override void HandleSwm()
     {
     }
 
     private void UpdatePids()
     {
-        turret.UpdatePid(turretPidConstants);
+        // Igual que DualTurretWrapper: PID de wrapping mientras la torreta da la vuelta.
+        PidConstants turretPid = turret.IsWrapping() ? turretWrappingPidConstants : turretPidConstants;
+        turret.UpdatePid(turretPid);
         intakePivot.UpdatePid(intakePidConstants);
         hoodPivot.UpdatePid(hoodPidConstants);
     }
 
     private void UpdateJoints()
     {
+        UpdateTurretVelocity();
+
         intakePivot.SetTargetAngle(targetIntakeAngle).withAxis(JointAxis.X).useCustomStartingOffset(0);
         // Nunca mandar al hood fuera de sus límites físicos, sin importar la ruta (manual, pase, alianza).
         targetHoodAngle = Mathf.Clamp(targetHoodAngle, hoodAngleLimits.x, hoodAngleLimits.y);
@@ -179,6 +198,16 @@ public class Lambot : RebuiltTurretRobot
 
     private void ApplyFeed()
     {
+        // Reversa de alimentación: uptake al revés y spindexer en su reverse override.
+        // Tiene prioridad sobre el feeding normal. El intake no se ve afectado.
+        if (ReverseFeedingAction)
+        {
+            indexerRollers.OverrideRpm(-indexerReverseOverrideRpm);
+            uptakeFront.SetRpm(-uptakeReverseRpm);
+            if (uptakeBack != null) uptakeBack.SetRpm(uptakeReverseRpm);
+            return;
+        }
+
         switch (feedMode)
         {
             case FeedMode.Feeding:
@@ -209,8 +238,6 @@ public class Lambot : RebuiltTurretRobot
 
     private void UpdateDriveSpeed()
     {
-        UpdateSmoothedVelocity();
-
         if (DriveController == null)
         {
             return;
@@ -228,15 +255,72 @@ public class Lambot : RebuiltTurretRobot
         DriveController.SetTurnMp(turnMp);
     }
 
-    // Suavizado exponencial de la velocidad del chasis para el lead.
-    private void UpdateSmoothedVelocity()
+    // Igual que DualTurretWrapper: velocidad del punto de la torreta, suavizada con Lerp.
+    private void UpdateTurretVelocity()
     {
         if (rb == null)
         {
             return;
         }
 
-        smoothedFieldVelocity = Vector3.Lerp(rb.velocity, smoothedFieldVelocity, velocityDampeningValue);
+        Vector3 vel = rb.GetPointVelocity(turret.transform.position);
+        turretSmoothedVel = Vector3.Lerp(turretLastVel, vel, velocityDampeningValue);
+        turretLastVel = vel;
+    }
+
+    // Igual que DualTurretWrapper.GetShootOnMoveTarget: target - velocidad * tiempo de vuelo.
+    private Vector3 GetShootOnMoveTarget(Vector3 target)
+    {
+        if (!enableShootOnMove)
+        {
+            return target;
+        }
+
+        return target - turretSmoothedVel * turretTof;
+    }
+
+    // Igual que DualTurretWrapper.GetWallBiasedPassTarget: corre el pase hacia la pared según el hub.
+    private Vector3 GetWallBiasedPassTarget(Vector3 target)
+    {
+        Vector3 hubTarget = turret.GetDefaultMapPosition(GenericTurret.DefaultMap.Hub);
+        Vector3 turretPosition = turret.transform.position;
+        Vector2 hubDirection = new(hubTarget.x - turretPosition.x, hubTarget.z - turretPosition.z);
+        float hubDistance = hubDirection.magnitude;
+
+        if (hubDistance <= Mathf.Epsilon)
+        {
+            return target;
+        }
+
+        float hubAngle = Mathf.Atan2(hubDirection.y, hubDirection.x);
+        float wallDirection = target.z >= 0f ? 1f : -1f;
+        float requestedOffset = Mathf.Cos(hubAngle) * (passWallBiasScalar / hubDistance) * wallDirection;
+        float minWallZ = Mathf.Min(passFieldWallZLimits.x, passFieldWallZLimits.y);
+        float maxWallZ = Mathf.Max(passFieldWallZLimits.x, passFieldWallZLimits.y);
+        float distanceToWall = wallDirection > 0f
+            ? maxWallZ - target.z
+            : target.z - minWallZ;
+
+        float clampedMagnitude = Mathf.Min(Mathf.Abs(requestedOffset), Mathf.Max(0f, distanceToWall));
+        target.z += Mathf.Sign(requestedOffset) * clampedMagnitude;
+        return target;
+    }
+
+    // Igual que DualTurretWrapper.HandleTurretsTracking, para una sola torreta.
+    private void HandleTurretsTracking(bool pass)
+    {
+        if (pass)
+        {
+            turret.SetPassMapClosest();
+            turret.SetCustomTarget(GetShootOnMoveTarget(GetWallBiasedPassTarget(turret.GetCurrentTarget())));
+        }
+        else
+        {
+            turret.SetDefaultMap(GenericTurret.DefaultMap.Hub);
+            turret.SetCustomTarget(GetShootOnMoveTarget(turret.GetCurrentTarget()));
+        }
+
+        turret.Align();
     }
 
     // Zonas: apuntan la torreta y calculan velocidad y ángulo del shooter cada frame.
@@ -322,29 +406,27 @@ public class Lambot : RebuiltTurretRobot
 
         RebuiltInterpolation flywheel = pass ? neutralZoneFlywheelInterpolation : allianceZoneFlywheelInterpolation;
         RebuiltInterpolation hood = pass ? neutralZoneHoodInterpolation : allianceZoneHoodInterpolation;
-        float timeOfFlight = pass ? passTimeOfFlight : hubTimeOfFlight;
 
         if (pass)
         {
-            turret.SetPassMapClosest();
             flywheel.SetPassMapClosest();
             hood.SetPassMapClosest();
         }
         else
         {
-            turret.SetDefaultMap(GenericTurret.DefaultMap.Hub);
             flywheel.SetDefaultMap(DefaultMap.Hub);
             hood.SetDefaultMap(DefaultMap.Hub);
         }
 
-        turret.SetCustomTarget(GetLeadTarget(turret.GetCurrentTarget(), timeOfFlight));
+        // Tiempo de vuelo fijo por zona.
+        turretTof = pass ? passTimeOfFlight : hubTimeOfFlight;
 
-        Vector3 interpTarget = GetLeadTarget(flywheel.GetCurrentTarget(), timeOfFlight);
-        flywheel.SetCustomTarget(interpTarget);
-        hood.SetCustomTarget(interpTarget);
+        // La torreta apunta con shoot on the move (dentro de HandleTurretsTracking).
+        HandleTurretsTracking(pass);
 
-        turret.Align();
-        turret.UpdatePid(turretPidConstants);
+        Vector3 flywheelTarget = GetShootOnMoveTarget(flywheel.GetCurrentTarget());
+        flywheel.SetCustomTarget(flywheelTarget);
+        hood.SetCustomTarget(flywheelTarget);
 
         desiredFlywheelRpm = flywheel.Interpolate();
         desiredHoodAngle = Mathf.Clamp(hood.Interpolate(), hoodAngleLimits.x, hoodAngleLimits.y);
@@ -452,7 +534,12 @@ public class Lambot : RebuiltTurretRobot
             hoodAngle = manualHoodAngle;
         }
 
-        targetHoodAngle = hoodAngle;
+        // Igual que DualTurretWrapper.SetHoodAngle: no cambiar el hood mientras la torreta da la vuelta.
+        if (!turret.IsWrapping())
+        {
+            targetHoodAngle = hoodAngle;
+        }
+
         shooterRollers.SetRpm(flywheelRpm);
         hoodRollers.SetRpm(flywheelRpm * hoodRollerReduction);
 
@@ -464,18 +551,5 @@ public class Lambot : RebuiltTurretRobot
         shooterRollers.SetRpm(0f);
         hoodRollers.SetRpm(0f);
         targetHoodAngle = hoodIdleAngle;
-    }
-
-    private Vector3 GetLeadTarget(Vector3 target, float timeOfFlight)
-    {
-        // Shoot on the move: resta la velocidad del chasis para que el fuel llegue al objetivo.
-        if (!enableShootOnMove || rb == null)
-        {
-            return target;
-        }
-
-        Vector3 fieldVelocity = smoothedFieldVelocity;
-        fieldVelocity.y = 0f;
-        return target - fieldVelocity * timeOfFlight;
     }
 }
