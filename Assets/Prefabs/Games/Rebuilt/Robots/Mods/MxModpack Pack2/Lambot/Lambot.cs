@@ -44,10 +44,14 @@ public class Lambot : RebuiltTurretRobot
     [Header("Alliance Zone Interpolation")]
     [SerializeField] private RebuiltInterpolation allianceZoneFlywheelInterpolation;
     [SerializeField] private RebuiltInterpolation allianceZoneHoodInterpolation;
+    [Tooltip("Tiempo de vuelo por distancia (lookup real: fuelTimeOfFlightMap).")]
+    [SerializeField] private RebuiltInterpolation allianceZoneTofInterpolation;
 
     [Header("Neutral Zone Interpolation (pases)")]
     [SerializeField] private RebuiltInterpolation neutralZoneFlywheelInterpolation;
     [SerializeField] private RebuiltInterpolation neutralZoneHoodInterpolation;
+    [Tooltip("Tiempo de vuelo por distancia en pases (lookup real: passFuelTimeOfFlightMap).")]
+    [SerializeField] private RebuiltInterpolation neutralZoneTofInterpolation;
 
     [Header("Turret (Ratchet)")]
     [SerializeField] private float passWallBiasScalar = 1f;
@@ -94,6 +98,10 @@ public class Lambot : RebuiltTurretRobot
     [SerializeField] private float manualHoodAngle = 25f;
     [Tooltip("Relación de RPM hood / shooter.")]
     [SerializeField] private float hoodRollerReduction = 0.5f;
+    [Tooltip("Tiempo que la condición de listo debe mantenerse antes de alimentar (RolloutOG).")]
+    [SerializeField, Min(0f)] private float feedReadyDebounceTime = 0.06f;
+    [Tooltip("RPM de reversa del uptake al parar el feed, para sacar fuel del flywheel. 0 desactiva.")]
+    [SerializeField, Min(0f)] private float uptakeBackoffRpm = 15f;
     [SerializeField] private Vector2 hoodAngleLimits = new(0f, 33f);
     [Tooltip("Ángulo del hood mientras no dispara.")]
     [SerializeField] private float hoodIdleAngle = 0f;
@@ -106,8 +114,6 @@ public class Lambot : RebuiltTurretRobot
 
     [Header("Shoot On The Move")]
     [SerializeField] private bool enableShootOnMove = true;
-    [SerializeField, Min(0f)] private float hubTimeOfFlight = 1.2f;
-    [SerializeField, Min(0f)] private float passTimeOfFlight = 1.25f;
 
     [Header("Drive (shoot on the move)")]
     [SerializeField, Range(0f, 1f)] private float velocityDampeningValue = 0.9f;
@@ -132,6 +138,8 @@ public class Lambot : RebuiltTurretRobot
     private float desiredHoodAngle;
     private bool passMode;
     private bool shootingNow;
+    private float feedReadyTimer;
+    private bool feedLatched;
     private FeedMode feedMode = FeedMode.Idle;
 
     // Botón de reversa de alimentación: RobotSpecial1 (Daedalus lo usa como reversa; Lambot usa RobotSpecial2 para el intake).
@@ -153,13 +161,17 @@ public class Lambot : RebuiltTurretRobot
 
         allianceZoneFlywheelInterpolation.Initialize(this);
         allianceZoneHoodInterpolation.Initialize(this);
+        allianceZoneTofInterpolation.Initialize(this);
         neutralZoneFlywheelInterpolation.Initialize(this);
         neutralZoneHoodInterpolation.Initialize(this);
+        neutralZoneTofInterpolation.Initialize(this);
 
         allianceZoneFlywheelInterpolation.transformOverride = turret.transform;
         allianceZoneHoodInterpolation.transformOverride = turret.transform;
+        allianceZoneTofInterpolation.transformOverride = turret.transform;
         neutralZoneFlywheelInterpolation.transformOverride = turret.transform;
         neutralZoneHoodInterpolation.transformOverride = turret.transform;
+        neutralZoneTofInterpolation.transformOverride = turret.transform;
 
         targetIntakeAngle = intakeStowAngle;
         targetHoodAngle = hoodIdleAngle;
@@ -219,21 +231,22 @@ public class Lambot : RebuiltTurretRobot
             case FeedMode.Waiting:
                 // Solo mientras dispara y espera a la torreta o al hood: regresa el spindexer.
                 indexerRollers.OverrideRpm(-indexerReverseRpm);
-                StopUptake();
+                BackoffUptake();
                 break;
 
             default:
                 // Como Ratchet: inactivo, el spindexer regresa a -indexerReverseRpm.
                 indexerRollers.OverrideRpm(-indexerReverseRpm);
-                StopUptake();
+                BackoffUptake();
                 break;
         }
     }
 
-    private void StopUptake()
+    // Como RolloutOG: al parar el feed el uptake gira un poco en reversa, espejeado en el trasero.
+    private void BackoffUptake()
     {
-        uptakeFront.Stop();
-        if (uptakeBack != null) uptakeBack.Stop();
+        uptakeFront.SetRpm(-uptakeBackoffRpm);
+        if (uptakeBack != null) uptakeBack.SetRpm(uptakeBackoffRpm);
     }
 
     private void UpdateDriveSpeed()
@@ -406,20 +419,24 @@ public class Lambot : RebuiltTurretRobot
 
         RebuiltInterpolation flywheel = pass ? neutralZoneFlywheelInterpolation : allianceZoneFlywheelInterpolation;
         RebuiltInterpolation hood = pass ? neutralZoneHoodInterpolation : allianceZoneHoodInterpolation;
+        RebuiltInterpolation tof = pass ? neutralZoneTofInterpolation : allianceZoneTofInterpolation;
 
         if (pass)
         {
             flywheel.SetPassMapClosest();
             hood.SetPassMapClosest();
+            tof.SetPassMapClosest();
         }
         else
         {
             flywheel.SetDefaultMap(DefaultMap.Hub);
             hood.SetDefaultMap(DefaultMap.Hub);
+            tof.SetDefaultMap(DefaultMap.Hub);
         }
 
-        // Tiempo de vuelo fijo por zona.
-        turretTof = pass ? passTimeOfFlight : hubTimeOfFlight;
+        // Tiempo de vuelo por distancia, igual que Ratchet.
+        tof.SetCustomTarget(flywheel.GetCurrentTarget());
+        turretTof = tof.Interpolate();
 
         // La torreta apunta con shoot on the move (dentro de HandleTurretsTracking).
         HandleTurretsTracking(pass);
@@ -543,11 +560,57 @@ public class Lambot : RebuiltTurretRobot
         shooterRollers.SetRpm(flywheelRpm);
         hoodRollers.SetRpm(flywheelRpm * hoodRollerReduction);
 
-        feedMode = Aligned() ? FeedMode.Feeding : FeedMode.Waiting;
+        feedMode = FeedReady() ? FeedMode.Feeding : FeedMode.Waiting;
+    }
+
+    // Como RolloutOG: la condición de listo debe mantenerse feedReadyDebounceTime y luego el feed queda enganchado
+    // hasta parar el shooter. Así un bache de velocidad no corta el feed y el fuel no se entrecorta.
+    private bool FeedReady()
+    {
+        if (feedLatched)
+        {
+            return true;
+        }
+
+        if (!CanRunFeed())
+        {
+            feedReadyTimer = 0f;
+            return false;
+        }
+
+        feedReadyTimer += Time.fixedDeltaTime;
+        if (feedReadyTimer >= feedReadyDebounceTime)
+        {
+            feedLatched = true;
+        }
+
+        return feedLatched;
+    }
+
+    private bool CanRunFeed()
+    {
+        bool speedReady = shooterRollers.AtSpeed() && hoodRollers.AtSpeed();
+
+        if (ManualShoot)
+        {
+            return speedReady && HoodAtTarget();
+        }
+
+        float turretTolerance = passMode ? turretToleranceNZ : turretToleranceAZ;
+        bool turretReady = !turret.IsWrapping() && Mathf.Abs(turret.GetError()) <= turretTolerance;
+        return turretReady && speedReady && HoodAtTarget();
+    }
+
+    private bool HoodAtTarget()
+    {
+        float hoodTolerance = passMode ? hoodToleranceNZ : hoodToleranceAZ;
+        return Mathf.Abs(Mathf.DeltaAngle(hoodPivot.GetAngle(), targetHoodAngle)) <= hoodTolerance;
     }
 
     private void StopShooter()
     {
+        feedLatched = false;
+        feedReadyTimer = 0f;
         shooterRollers.SetRpm(0f);
         hoodRollers.SetRpm(0f);
         targetHoodAngle = hoodIdleAngle;

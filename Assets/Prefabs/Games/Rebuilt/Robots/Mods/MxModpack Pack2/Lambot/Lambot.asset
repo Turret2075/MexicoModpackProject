@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   teamNumber: 3478
   teamName: Lambot
-  robotImage: {fileID: 0}
+  robotImage: {fileID: 21300000, guid: b240faac9896db840968c9a86969ecb1, type: 3}
   mainRobot:
     displayName: Lambot
     robotPrefab: {fileID: 5375400974014459819, guid: 8fe70a5e7bb59304f9530be53f747571,
@@ -23,7 +23,8 @@ MonoBehaviour:
       type: 3}
     spawnSelectionPrefab: {fileID: 4824614420122757710, guid: 2ac91cc64e2a54b41a4f3978e80a818a,
       type: 3}
-    preloadGamePiece: {fileID: 0}
+    preloadGamePiece: {fileID: 2886892246794840118, guid: 96adc4350dc09d942b6bf56af73710ca,
+      type: 3}
     tutorialCards:
     - {fileID: 6864740492222469282, guid: 1b69a41553a72234585140150ece77e7, type: 3}
     - {fileID: 816878722490817304, guid: 212c4b435bbbdd34a82b7255da45501f, type: 3}

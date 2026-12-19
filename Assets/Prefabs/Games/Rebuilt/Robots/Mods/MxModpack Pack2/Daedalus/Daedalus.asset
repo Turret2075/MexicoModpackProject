@@ -30,4 +30,17 @@ MonoBehaviour:
     - {fileID: 8841310015357966715, guid: ddb3cefc84d6d824fa64f9bb22ea22a5, type: 3}
     - {fileID: 6706608231712122563, guid: a1cbed8f22ef9194aa2896cd3357cbd5, type: 3}
     - {fileID: 6706608231712122563, guid: 805e073055bff8e449cc036940c494b7, type: 3}
-  alternateRobots: []
+  alternateRobots:
+  - displayName: OP DaedalusTide
+    robotPrefab: {fileID: 500406385601514978, guid: 207b9fb4cbdb93f448a904db266d7d54,
+      type: 3}
+    mainMenuPrefab: {fileID: 7253881439648027118, guid: 10a4a55476eb5e34b9d187c7d9971820,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 1905745834355035243, guid: 8229a2d9b723c3546843fb9562333a56,
+      type: 3}
+    preloadGamePiece: {fileID: 2886892246794840118, guid: 96adc4350dc09d942b6bf56af73710ca,
+      type: 3}
+    tutorialCards:
+    - {fileID: 1779965574049076787, guid: 695397f381b3aef4b9dacd60939794c9, type: 3}
+    - {fileID: 4398047768580872454, guid: a3843420c56c1004cad04864433ae455, type: 3}
+    - {fileID: 3842083639759534020, guid: a572314837c7e3040863f302ad665c00, type: 3}

@@ -75,6 +75,8 @@ public class Daedalus : RebuiltRobotBase
     [Header("Drive")]
     [SerializeField, Range(0f, 1f)] private float shootingDriveMultiplier = 0.55f;
     [SerializeField, Range(0f, 1f)] private float passDriveMultiplier = 0.55f;
+    [SerializeField, Range(0f, 1f)] private float shootingTurnMultiplier = 0.2f;
+    [SerializeField, Range(0f, 1f)] private float passTurnMultiplier = 0.3f;
 
     [Header("Shoot On The Move")]
     [SerializeField] private bool enableShootOnMove = true;
@@ -511,7 +513,16 @@ public class Daedalus : RebuiltRobotBase
 
     private void UpdateDriveSpeed()
     {
-        DriveController.SetDriveMp(!WantsToShoot() ? 1f : IsPassShot() ? passDriveMultiplier : shootingDriveMultiplier);
+        if (DriveController == null)
+        {
+            return;
+        }
+
+        bool shooting = WantsToShoot();
+        bool passing = shooting && IsPassShot();
+
+        DriveController.SetDriveMp(!shooting ? 1f : passing ? passDriveMultiplier : shootingDriveMultiplier);
+        DriveController.SetTurnMp(!shooting ? 1f : passing ? passTurnMultiplier : shootingTurnMultiplier);
     }
 
     private void InitLeds()

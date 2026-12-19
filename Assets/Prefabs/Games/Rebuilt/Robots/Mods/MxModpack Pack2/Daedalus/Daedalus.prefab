@@ -6639,6 +6639,8 @@ MonoBehaviour:
   trenchReverseRpm: -2000
   shootingDriveMultiplier: 0.02
   passDriveMultiplier: 0.1
+  shootingTurnMultiplier: 0.1
+  passTurnMultiplier: 0.25
   enableShootOnMove: 1
   velocityDampeningValue: 0.02
   dyeRotorAxis: 1
