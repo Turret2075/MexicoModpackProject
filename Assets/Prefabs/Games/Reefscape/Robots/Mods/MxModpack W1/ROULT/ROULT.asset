@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aff2b59de2c4a0c96d6b848990b46af, type: 3}
+  m_Name: ROULT
+  m_EditorClassIdentifier: 
+  teamNumber: 4403
+  teamName: ROULT
+  robotImage: {fileID: 21300000, guid: 1b4431f540efbe340bce412f87fb79be, type: 3}
+  mainRobot:
+    displayName: Penny Parker
+    robotPrefab: {fileID: 6103115828452135521, guid: 4536a9b609d7daf40b5d45f63925e487,
+      type: 3}
+    mainMenuPrefab: {fileID: 6695088581064247490, guid: 2a5bca70e3d5d6d4d8525c823938c739,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 4440558263005377472, guid: c68a412b790e5124c838cfb4ebbbd110,
+      type: 3}
+    preloadGamePiece: {fileID: 2185987706872048638, guid: 970bdf84a203d9a4b8dc602974341a07,
+      type: 3}
+    tutorialCards:
+    - {fileID: 6829736770845459078, guid: 924bd7b4bfff1f8439b9f680aa6c4402, type: 3}
+    - {fileID: 6829736770845459078, guid: 9aa9d6d11001d5c45afe564aee9e5fa4, type: 3}
+    - {fileID: 6829736770845459078, guid: bfd647554d2ef214b855dc3796027722, type: 3}
+  alternateRobots: []
+  autoClimbs: 0

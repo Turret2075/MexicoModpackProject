@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aff2b59de2c4a0c96d6b848990b46af, type: 3}
+  m_Name: Overture
+  m_EditorClassIdentifier: 
+  teamNumber: 7421
+  teamName: Overture
+  robotImage: {fileID: 0}
+  mainRobot:
+    displayName: Overture
+    robotPrefab: {fileID: 8151489265675228139, guid: 48636368e2f5efe4c88e1aa09cf05263,
+      type: 3}
+    mainMenuPrefab: {fileID: 1511442328884233779, guid: 4a6cc115dd9cbd641ab4ffaf150ee478,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 9051038542528776142, guid: 235782a8de6d7fd428e56a0c69633f9f,
+      type: 3}
+    preloadGamePiece: {fileID: 0}
+    tutorialCards:
+    - {fileID: 2980734531231716287, guid: d68cdf613febbaf40b40ad003e4b96fb, type: 3}
+    - {fileID: 3951732229529656438, guid: 13cd5d44b4269ba49bb4748e3b590ae1, type: 3}
+    - {fileID: 8369276836863931692, guid: 88bbdf306316e2a4d8c5cc3cd7645ea2, type: 3}
+  alternateRobots:
+  - displayName: Daytona WORLDS
+    robotPrefab: {fileID: 3794806629700649764, guid: b0ec497b7a0abfb4cbe1e84f5cf88077,
+      type: 3}
+    mainMenuPrefab: {fileID: 3125746478604829411, guid: 101a065ef20466d43be8ed401363f294,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 4513604729582064167, guid: 77da042f19dd9ed4e9fa9954107ba4d9,
+      type: 3}
+    preloadGamePiece: {fileID: 0}
+    tutorialCards:
+    - {fileID: 3857984461019855518, guid: 7fededdec749cad469e9424848a64ca6, type: 3}
+    - {fileID: 3493469205731061652, guid: 73c7ecfbe3f2d3743b8a6c56ef165b02, type: 3}
+    - {fileID: 4867399470673531719, guid: 6b5bca63819f3a149946abeef3498518, type: 3}
+    autoClimbs: 0
+  - displayName: Daytona 2.0
+    robotPrefab: {fileID: 6645164448931065523, guid: 0cbaba778780c66498f0db0b53244176,
+      type: 3}
+    mainMenuPrefab: {fileID: 438076787260347357, guid: abc9534c92fd84a45b674398125340cc,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 1641753395947215621, guid: ef6c8cc3009bc064f879c64ac3c07342,
+      type: 3}
+    preloadGamePiece: {fileID: 0}
+    tutorialCards:
+    - {fileID: 1703245323050597458, guid: ed7021fe0eca1a9468532726ae895f28, type: 3}
+    - {fileID: 6658632185426405474, guid: ad27308a157584245b6b4568773cb6c7, type: 3}
+    - {fileID: 1503997502323491307, guid: 70a2edae6c51bb84393c4c2dd192edec, type: 3}
+    autoClimbs: 0
+  autoClimbs: 0

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 713155721937481dbf0332a6dcf52567, type: 3}
+  m_Name: Pending
+  m_EditorClassIdentifier: 
+  modpackName: Pending
+  modpackVersion: 1.0.0
+  authorName: tuwwet
+  description: 
+  thumbnail: {fileID: 0}
+  robots:
+  - {fileID: 11400000, guid: 1bec9749cb0ab1547a5de5b5bc7307cd, type: 2}
+  - {fileID: 11400000, guid: 775ffaac216072a4886ce3ddb2e9d893, type: 2}
+  - {fileID: 11400000, guid: f3e6496a2bcf3af4292961f6e428e1bd, type: 2}
+  - {fileID: 11400000, guid: eb30294191e775340bba5fac709a01a7, type: 2}
+  - {fileID: 11400000, guid: a2e181425b397f94f841f1c21e41ec1f, type: 2}
+  - {fileID: 11400000, guid: 50f9708420803a04fab30f2a7598d138, type: 2}

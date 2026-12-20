@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01ffd97bda344b518d04b8600ee71ef6, type: 3}
+  m_Name: MxModpack W1_WorkshopMetadata
+  m_EditorClassIdentifier: 
+  modpack: {fileID: 11400000, guid: def26282c91b955458c3f4b958cf9f02, type: 2}
+  title: MxModpack W1
+  description: Reefscape Mexican Teams, Ft. Tecdroid, ROULT, Titanium Rams & Voltec
+  previewImage: {fileID: 2800000, guid: ba56a67252df9ed47a38ac58a3c9b398, type: 3}
+  tags:
+  - Reefscape
+  - Mexico
+  visibility: 0
+  publishedFileId: 3859446692
+  autoBumpPatchOnBuild: 0

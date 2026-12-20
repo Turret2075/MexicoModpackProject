@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aff2b59de2c4a0c96d6b848990b46af, type: 3}
+  m_Name: TitaniumRams
+  m_EditorClassIdentifier: 
+  teamNumber: 5959
+  teamName: Titanium Rams
+  robotImage: {fileID: 0}
+  mainRobot:
+    displayName: Titanium Rams
+    robotPrefab: {fileID: 3593406878404882981, guid: 3107ec1965efff64ba79525323c4775e,
+      type: 3}
+    mainMenuPrefab: {fileID: 7782708090357427519, guid: 78fc19fd1cbd5c943bae69ce9bc0a014,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 5482297949379962891, guid: a4159e2c16ba4524786de776bab37ce2,
+      type: 3}
+    preloadGamePiece: {fileID: 0}
+    tutorialCards:
+    - {fileID: 4988106468843760334, guid: 3278523875563ea43a71f2632ad161e3, type: 3}
+    - {fileID: 1608733466644111075, guid: 9f99ef7d84aec8145a035bda5c4ba9f7, type: 3}
+    - {fileID: 9000420808970946339, guid: b14906106b06fc54dab15e267b6bdb68, type: 3}
+  alternateRobots: []
+  autoClimbs: 0

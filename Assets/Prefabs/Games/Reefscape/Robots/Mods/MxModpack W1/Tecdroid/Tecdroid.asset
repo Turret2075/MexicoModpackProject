@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aff2b59de2c4a0c96d6b848990b46af, type: 3}
+  m_Name: Tecdroid
+  m_EditorClassIdentifier: 
+  teamNumber: 3354
+  teamName: Tecdroid
+  robotImage: {fileID: 21300000, guid: 05a3f560eeccc234b929eb510308b03e, type: 3}
+  mainRobot:
+    displayName: Botzilla
+    robotPrefab: {fileID: 4108337974173178762, guid: ca21452517c448e4abfdc6b059165f1a,
+      type: 3}
+    mainMenuPrefab: {fileID: 7157004160394555138, guid: 4cdc3471e477470488878c6f1d5522c5,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 3877462676549310604, guid: bdcdd58e9ee528643ae0847a6a816ee2,
+      type: 3}
+    preloadGamePiece: {fileID: 2185987706872048638, guid: 970bdf84a203d9a4b8dc602974341a07,
+      type: 3}
+    tutorialCards:
+    - {fileID: 6829736770845459078, guid: 40f1a8d04c23c9344b61cdfc923afb4e, type: 3}
+    - {fileID: 6829736770845459078, guid: d058a9da063db414ba30fd81519d5eb1, type: 3}
+    - {fileID: 6829736770845459078, guid: b3bb268339073934ea724ffec0d85533, type: 3}
+  alternateRobots: []
+  autoClimbs: 1
