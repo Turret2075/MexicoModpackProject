@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Cabots
   m_EditorClassIdentifier: 
   modpackName: Cabots
-  modpackVersion: 1.0.1
+  modpackVersion: 1.1.0
   authorName: Mario arvizu & Turret2075
   description: Cabots 2026 Robot
   thumbnail: {fileID: 21300000, guid: e657613a2d71e43479fbad651b092813, type: 3}

@@ -16,7 +16,7 @@ MonoBehaviour:
   teamName: Lambot
   robotImage: {fileID: 21300000, guid: b240faac9896db840968c9a86969ecb1, type: 3}
   mainRobot:
-    displayName: Lambot
+    displayName: Bocho
     robotPrefab: {fileID: 5375400974014459819, guid: 8fe70a5e7bb59304f9530be53f747571,
       type: 3}
     mainMenuPrefab: {fileID: 1457679981340396601, guid: c94083558cee1c743aef9a816f7b7938,

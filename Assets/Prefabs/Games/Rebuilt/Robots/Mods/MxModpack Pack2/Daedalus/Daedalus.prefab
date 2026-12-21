@@ -6549,25 +6549,25 @@ MonoBehaviour:
   allianceZoneFlywheelInterpolation:
     interpolationMap:
     - distance: 1
-      value: 393
+      value: 508
     - distance: 1.9
-      value: 506
+      value: 621
     - distance: 2
-      value: 515
+      value: 630
     - distance: 2.44
-      value: 595
+      value: 710
     - distance: 2.89
-      value: 709
+      value: 824
     - distance: 3.33
-      value: 775
+      value: 890
     - distance: 3.7
-      value: 880
+      value: 995
     - distance: 4.4
-      value: 980
+      value: 1140
     - distance: 5
-      value: 1130
+      value: 1302
     - distance: 5.5
-      value: 1330
+      value: 1485
     Distance: 0
     Output: 0
     transformOverride: {fileID: 0}
@@ -45189,6 +45189,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2877846112471330880}
   - component: {fileID: 652243216400059659}
+  - component: {fileID: 4275988907946660679}
   m_Layer: 6
   m_Name: HRolller1
   m_TagString: Untagged
@@ -45258,6 +45259,24 @@ MonoBehaviour:
   trajectoryTracer: 0
   realRpm: 0
   TargetRpm: 0
+--- !u!114 &4275988907946660679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3544758173158867069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9531d0cdcddf12340a7eaeb4e9561d77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gamePieceLayers:
+    serializedVersion: 2
+    m_Bits: 4096
+  audioClip: {fileID: 8300000, guid: 4ba0822a76f984745bc76bf206effafa, type: 3}
+  pitch: 5.75
+  volume: 0.6
 --- !u!1 &3546045854131347167
 GameObject:
   m_ObjectHideFlags: 0

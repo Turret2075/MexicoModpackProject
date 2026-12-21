@@ -22960,6 +22960,7 @@ GameObject:
   - component: {fileID: 8464474360721580360}
   - component: {fileID: 6358801734358868896}
   - component: {fileID: 3480189032348421646}
+  - component: {fileID: 1590610853467319817}
   m_Layer: 6
   m_Name: 2" x 1" x 0.125" Aluminum Box Tube (25" L, Full Pattern, 0.5" Pitch)
   m_TagString: Untagged
@@ -23034,6 +23035,27 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &1590610853467319817
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1422316385837563577}
+  m_Material: {fileID: 13400000, guid: 7753f476d8594a0498685718bfc29b13, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 65471
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.000015003115, y: 0.000988068, z: 0.0063500004}
+  m_Center: {x: 0.00008797126, y: -0.0002400341, z: 0.003175}
 --- !u!1 &1425143473570960653
 GameObject:
   m_ObjectHideFlags: 0
@@ -34416,7 +34438,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2120991773798688149}
-  m_Material: {fileID: 13400000, guid: 20e7d1a69977f2248b454fb4fca44b0a, type: 2}
+  m_Material: {fileID: 13400000, guid: 7753f476d8594a0498685718bfc29b13, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -41447,7 +41469,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2506671916454625084}
-  m_Material: {fileID: 13400000, guid: 20e7d1a69977f2248b454fb4fca44b0a, type: 2}
+  m_Material: {fileID: 13400000, guid: 7753f476d8594a0498685718bfc29b13, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -44027,6 +44049,7 @@ GameObject:
   - component: {fileID: 2702169237567520707}
   - component: {fileID: 1249722354726051607}
   - component: {fileID: 4797106771084334661}
+  - component: {fileID: 1199317993871748028}
   m_Layer: 6
   m_Name: Part 2.002
   m_TagString: Untagged
@@ -44101,6 +44124,27 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &1199317993871748028
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2643594063164969579}
+  m_Material: {fileID: 13400000, guid: 7753f476d8594a0498685718bfc29b13, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.00004908476, y: 0.0028099846, z: 0.0050958754}
+  m_Center: {x: -0.000024541747, y: -0.0014049923, z: 0.0025479377}
 --- !u!1 &2643651693006839913
 GameObject:
   m_ObjectHideFlags: 0
@@ -88377,7 +88421,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5280326969923329914}
-  m_Material: {fileID: 13400000, guid: 20e7d1a69977f2248b454fb4fca44b0a, type: 2}
+  m_Material: {fileID: 13400000, guid: 7753f476d8594a0498685718bfc29b13, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -90902,7 +90946,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5428432441146273472}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 7753f476d8594a0498685718bfc29b13, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -90914,8 +90958,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.006985001, y: 0.0031839784, z: 0.00008261979}
-  m_Center: {x: -0.0034925004, y: -0.0012183486, z: -0.00001038581}
+  m_Size: {x: 0.006985001, y: 0.003298595, z: 0.00008261979}
+  m_Center: {x: -0.0034925004, y: -0.0011610413, z: -0.00001038581}
 --- !u!1 &5430478862190318746
 GameObject:
   m_ObjectHideFlags: 0
@@ -103277,7 +103321,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6133981967143822265}
   serializedVersion: 4
-  m_Mass: 1
+  m_Mass: 2
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -103362,7 +103406,7 @@ ConfigurableJoint:
     useAcceleration: 0
   m_ZDrive:
     serializedVersion: 4
-    positionSpring: 0
+    positionSpring: 10
     positionDamper: 0
     maximumForce: 3.4028233e+38
     useAcceleration: 0
@@ -106152,6 +106196,7 @@ GameObject:
   - component: {fileID: 1307914527107997847}
   - component: {fileID: 4551894568090020877}
   - component: {fileID: 485426233028087183}
+  - component: {fileID: 3031783656873343452}
   m_Layer: 6
   m_Name: Part 3
   m_TagString: Untagged
@@ -106226,6 +106271,27 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &3031783656873343452
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6320843334985908098}
+  m_Material: {fileID: 13400000, guid: 7753f476d8594a0498685718bfc29b13, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.000049118695, y: 0.0028100046, z: 0.0050958754}
+  m_Center: {x: 0.000024524777, y: -0.0014050023, z: 0.0025479377}
 --- !u!1 &6320918959568626738
 GameObject:
   m_ObjectHideFlags: 0
@@ -137793,6 +137859,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3833340952195833887}
   - component: {fileID: 2836095611270179928}
+  - component: {fileID: 3746287133072466582}
   m_Layer: 6
   m_Name: HRolller1
   m_TagString: Untagged
@@ -137874,6 +137941,24 @@ MonoBehaviour:
   trajectoryTracer: 0
   realRpm: 0
   TargetRpm: 0
+--- !u!114 &3746287133072466582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8209225411987699251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9531d0cdcddf12340a7eaeb4e9561d77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gamePieceLayers:
+    serializedVersion: 2
+    m_Bits: 4096
+  audioClip: {fileID: 8300000, guid: 4ba0822a76f984745bc76bf206effafa, type: 3}
+  pitch: 5.75
+  volume: 0.6
 --- !u!1 &8210781915072504120
 GameObject:
   m_ObjectHideFlags: 0

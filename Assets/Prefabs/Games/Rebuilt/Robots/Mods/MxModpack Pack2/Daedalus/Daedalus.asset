@@ -16,7 +16,7 @@ MonoBehaviour:
   teamName: Daedalus
   robotImage: {fileID: 21300000, guid: 4f596f3e5d7b63e46bd1f3d2d5f44a2d, type: 3}
   mainRobot:
-    displayName: DaedalusTide
+    displayName: Tony Jr.
     robotPrefab: {fileID: 500406385601514978, guid: 021d57118b6bd234ca152c78829d1594,
       type: 3}
     mainMenuPrefab: {fileID: 7253881439648027118, guid: b25473ab59b044148a66ca61ddb9ec39,
