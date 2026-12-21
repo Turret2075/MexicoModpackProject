@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aff2b59de2c4a0c96d6b848990b46af, type: 3}
+  m_Name: BotbustersGREEN
+  m_EditorClassIdentifier: 
+  teamNumber: 9995
+  teamName: BotbustersGreen
+  robotImage: {fileID: 21300000, guid: a5f4fe60278310349bd0eafc711d456d, type: 3}
+  mainRobot:
+    displayName: Green
+    robotPrefab: {fileID: 4108337974173178762, guid: f346d64fee6f4d64fb492ff94f5472d7,
+      type: 3}
+    mainMenuPrefab: {fileID: 8038842370315335956, guid: f925b1e6bb489fd4099a46968f8cfbdd,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 3723612134076393915, guid: 15514b95cabdbb04cb1b6d3341cd9511,
+      type: 3}
+    preloadGamePiece: {fileID: 2185987706872048638, guid: 970bdf84a203d9a4b8dc602974341a07,
+      type: 3}
+    tutorialCards:
+    - {fileID: 6829736770845459078, guid: eaf3a8aa8389058489f4cdb7e18ddff8, type: 3}
+    - {fileID: 6829736770845459078, guid: d75aa7d5f04c64741b61b4a9949acf6c, type: 3}
+    - {fileID: 6829736770845459078, guid: 574ed760c3d793c41a23bb2d11df4ee3, type: 3}
+  alternateRobots: []
+  autoClimbs: 0

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aff2b59de2c4a0c96d6b848990b46af, type: 3}
+  m_Name: DEVOLT
+  m_EditorClassIdentifier: 
+  teamNumber: 9134
+  teamName: DEVOLT
+  robotImage: {fileID: 0}
+  mainRobot:
+    displayName: DEVOLT
+    robotPrefab: {fileID: 2448953521089218408, guid: 5e8483d5e9ea8d445a73ccf907f3ffd1,
+      type: 3}
+    mainMenuPrefab: {fileID: 8154801820610728488, guid: f175c7736710894419226678d53e8236,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 2382082575675023862, guid: b3900d8f3be373041a7d4874c2352819,
+      type: 3}
+    preloadGamePiece: {fileID: 0}
+    tutorialCards:
+    - {fileID: 5966380829955515020, guid: f58e2db26b5c28947838d762cc8193b3, type: 3}
+    - {fileID: 8170651785452302903, guid: 8490be0f77877914f8cd7359ca6f9617, type: 3}
+    - {fileID: 6183221834987879904, guid: 8420d5bf7bdd6524486b697568e75fea, type: 3}
+  alternateRobots: []
+  autoClimbs: 0

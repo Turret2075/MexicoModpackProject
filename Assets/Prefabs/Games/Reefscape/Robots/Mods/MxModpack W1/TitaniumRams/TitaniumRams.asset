@@ -16,7 +16,7 @@ MonoBehaviour:
   teamName: Titanium Rams
   robotImage: {fileID: 21300000, guid: a9cf50f4e10db2641bf292c8242b6913, type: 3}
   mainRobot:
-    displayName: 
+    displayName: Percy Jackbot
     robotPrefab: {fileID: 6103115828452135521, guid: 2245b936d9ef290429b9c07666afe76a,
       type: 3}
     mainMenuPrefab: {fileID: 7782708090357427519, guid: 2643274ccca88eb46b7ae7145ee615c9,
@@ -25,6 +25,9 @@ MonoBehaviour:
       type: 3}
     preloadGamePiece: {fileID: 2185987706872048638, guid: 970bdf84a203d9a4b8dc602974341a07,
       type: 3}
-    tutorialCards: []
+    tutorialCards:
+    - {fileID: 6829736770845459078, guid: a599fe419409f1145ab5e4b9c0961043, type: 3}
+    - {fileID: 6829736770845459078, guid: 3ab03b54d70f6e645b4b2682fe67e970, type: 3}
+    - {fileID: 6829736770845459078, guid: 06fc997a104b3934cb9e967fcdca62c4, type: 3}
   alternateRobots: []
   autoClimbs: 0
