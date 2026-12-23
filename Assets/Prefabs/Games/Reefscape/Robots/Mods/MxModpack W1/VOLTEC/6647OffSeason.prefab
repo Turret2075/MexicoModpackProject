@@ -27685,7 +27685,7 @@ MonoBehaviour:
   animatedRollerL: {fileID: 7785618870515642495}
   animatedRollerR: {fileID: 289762260147593457}
   clickerL: {fileID: 7474898967435767555}
-  clickerR: {fileID: 7474898967435767555}
+  clickerR: {fileID: 5587521419318465238}
   clickerL1: {fileID: 4605854942647253218}
   clickerR1: {fileID: 4206433136967228087}
   armPid:
@@ -110977,7 +110977,7 @@ Transform:
   m_GameObject: {fileID: 8212900064810059624}
   serializedVersion: 2
   m_LocalRotation: {x: 0.98480785, y: 0.00000029257478, z: 0.00000008091621, w: -0.1736481}
-  m_LocalPosition: {x: -0.9106, y: 0.0773, z: 0.404}
+  m_LocalPosition: {x: -0.911, y: 0.075, z: 0.41}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -111002,8 +111002,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.16329049, y: 0.1108357, z: 0.102395244}
-  m_Center: {x: 0.0064505287, y: -0.02759637, z: 0.025016591}
+  m_Size: {x: 0.077041835, y: 0.1108357, z: 0.102395244}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!82 &3672847690546746115
 AudioSource:
   m_ObjectHideFlags: 0

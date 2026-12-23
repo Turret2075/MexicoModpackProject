@@ -133,8 +133,11 @@ namespace Prefabs.Reefscape.Robots.Mods.MexicoModpack._6647
                 }
             }
             
-            if (intakeWheelL != null) intakeWheelL.SetAngularVelocity(-_angularVelocity).WithAxis(wheelAxis);
-            if (intakeWheelR != null) intakeWheelR.SetAngularVelocity(_angularVelocity).WithAxis(wheelAxis);
+            // Las ruedas de intake solo giran mientras el brazo está desplegado; al retraer (ya agarrada la cage)
+            // dejan de empujar para no seguir apretando la cage.
+            float intakeWheelVelocity = _armTarget == deployAngle ? _angularVelocity : 0f;
+            if (intakeWheelL != null) intakeWheelL.SetAngularVelocity(-intakeWheelVelocity).WithAxis(wheelAxis);
+            if (intakeWheelR != null) intakeWheelR.SetAngularVelocity(intakeWheelVelocity).WithAxis(wheelAxis);
             if (animatedRollerL != null) animatedRollerL.SetAngularVelocity(_armTarget == deployAngle ? -_angularVelocity : 0).WithAxis(wheelAxis);
             if (animatedRollerR != null) animatedRollerR.SetAngularVelocity(_armTarget == deployAngle ? _angularVelocity : 0).WithAxis(wheelAxis);
             
