@@ -14,19 +14,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   teamNumber: 9134
   teamName: DEVOLT
-  robotImage: {fileID: 0}
+  robotImage: {fileID: 21300000, guid: bfb855017556905429efe3b972450771, type: 3}
   mainRobot:
-    displayName: DEVOLT
+    displayName: Ceviche
     robotPrefab: {fileID: 2448953521089218408, guid: 5e8483d5e9ea8d445a73ccf907f3ffd1,
       type: 3}
     mainMenuPrefab: {fileID: 8154801820610728488, guid: f175c7736710894419226678d53e8236,
       type: 3}
     spawnSelectionPrefab: {fileID: 2382082575675023862, guid: b3900d8f3be373041a7d4874c2352819,
       type: 3}
-    preloadGamePiece: {fileID: 0}
+    preloadGamePiece: {fileID: 2185987706872048638, guid: 970bdf84a203d9a4b8dc602974341a07,
+      type: 3}
     tutorialCards:
     - {fileID: 5966380829955515020, guid: f58e2db26b5c28947838d762cc8193b3, type: 3}
     - {fileID: 8170651785452302903, guid: 8490be0f77877914f8cd7359ca6f9617, type: 3}
     - {fileID: 6183221834987879904, guid: 8420d5bf7bdd6524486b697568e75fea, type: 3}
+    - {fileID: 6183221834987879904, guid: b8de38623af517e4fab9dbbca5e1ce72, type: 3}
   alternateRobots: []
   autoClimbs: 0

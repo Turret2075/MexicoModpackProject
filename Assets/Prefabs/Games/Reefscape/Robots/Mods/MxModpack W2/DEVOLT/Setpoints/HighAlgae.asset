@@ -12,3 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15d80f0a32c314349a78c624bb502630, type: 3}
   m_Name: HighAlgae
   m_EditorClassIdentifier: 
+  elevatorHeight: 15
+  pivotAngle: -34
+  climberPivotAngle: 0

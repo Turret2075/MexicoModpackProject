@@ -125,6 +125,30 @@ namespace Prefabs.Reefscape.Robots.Mods.MexicoModpack._3354
         [SerializeField] private float _targetArmDistance;
         private bool _robotSpectialPressed;
         private bool _stationMode;
+
+        // ---------------- Secuencia de movimiento (copiada del robot real) ----------------
+        private enum ArmMember { Pivot, Elevator, Wrist }
+
+        private static readonly ArmMember[] PivotElevatorWrist = { ArmMember.Pivot, ArmMember.Elevator, ArmMember.Wrist };
+        private static readonly ArmMember[] ElevatorPivotWrist = { ArmMember.Elevator, ArmMember.Pivot, ArmMember.Wrist };
+        private static readonly ArmMember[] ElevatorWristPivot = { ArmMember.Elevator, ArmMember.Wrist, ArmMember.Pivot };
+        private static readonly ArmMember[] PivotWristElevator = { ArmMember.Pivot, ArmMember.Wrist, ArmMember.Elevator };
+        private static readonly ArmMember[] WristElevatorPivot = { ArmMember.Wrist, ArmMember.Elevator, ArmMember.Pivot };
+        // Pivote primero; elevador y muneca juntos.
+        private static readonly ArmMember[] PivotThenElevatorWrist = { ArmMember.Pivot, ArmMember.Elevator, ArmMember.Wrist };
+
+        [Header("Secuencia de movimiento")]
+        [Tooltip("Unidades de armDistance por metro. 39.37 si el elevador usa pulgadas.")]
+        [SerializeField] private float elevatorUnitsPerMeter = 39.37f;
+
+        private Coroutine _sequence;
+        private bool _sequenceRunning;
+        private ReefscapeSetpoints _fromSetpoint;
+        private ReefscapeSetpoints _toSetpoint;
+        private bool _atStowOrCoralGround = true;
+        private float _goalArmAngle;
+        private float _goalWristAngle;
+        private float _goalArmDistance;
  
         protected override void Start()
         {
@@ -408,6 +432,7 @@ namespace Prefabs.Reefscape.Robots.Mods.MexicoModpack._3354
  
             if (lastSetpoint is ReefscapeSetpoints.Barge)
             {
+                StopSequence();
                 _targetArmAngle = FacingBarge() ? bargeFrontPlaceSetpoint.armAngle : bargeBackPlaceSetpoint.armAngle;
                 _targetWristAngle = FacingBarge() ? bargeFrontPlaceSetpoint.wristAngle : bargeBackPlaceSetpoint.wristAngle;
                 _targetArmDistance = FacingBarge() ? bargeFrontPlaceSetpoint.armDistance : bargeBackPlaceSetpoint.armDistance;
@@ -441,6 +466,7 @@ namespace Prefabs.Reefscape.Robots.Mods.MexicoModpack._3354
             if (lastSetpoint is ReefscapeSetpoints.L4 && !FacingReef)
             {
                 yield return new WaitForSeconds(0.05f);
+                StopSequence();
                 _targetArmAngle = l4BackPlaceSetpoint.armAngle;
                 _targetWristAngle = l4BackPlaceSetpoint.wristAngle;
                 _targetArmDistance = l4BackPlaceSetpoint.armDistance;
@@ -540,9 +566,122 @@ namespace Prefabs.Reefscape.Robots.Mods.MexicoModpack._3354
  
         private void SetSetpoint(TecdroidSetpoint setpoint)
         {
+            bool sameGoal = _goalArmAngle == setpoint.armAngle &&
+                            _goalWristAngle == setpoint.wristAngle &&
+                            _goalArmDistance == setpoint.armDistance;
+
+            // SetSetpoint se llama cada FixedUpdate: no reiniciar una secuencia en curso.
+            if (sameGoal && _sequenceRunning) return;
+
+            if (!sameGoal)
+            {
+                StopSequence();
+                _goalArmAngle = setpoint.armAngle;
+                _goalWristAngle = setpoint.wristAngle;
+                _goalArmDistance = setpoint.armDistance;
+
+                if (CurrentSetpoint != _toSetpoint)
+                {
+                    _fromSetpoint = _toSetpoint;
+                    _toSetpoint = CurrentSetpoint;
+                }
+
+                var order = GetMoveOrder();
+                _atStowOrCoralGround = CurrentSetpoint == ReefscapeSetpoints.Stow ||
+                    (CurrentSetpoint == ReefscapeSetpoints.Intake && CurrentRobotMode == ReefscapeRobotMode.Coral);
+
+                if (order != null)
+                {
+                    _sequenceRunning = true;
+                    _sequence = StartCoroutine(MoveInOrder(order));
+                    return;
+                }
+            }
+
             _targetArmAngle = setpoint.armAngle;
             _targetWristAngle = setpoint.wristAngle;
             _targetArmDistance = setpoint.armDistance;
+        }
+
+        // null = sin equivalente en el robot real, se mueven los tres ejes a la vez.
+        private ArmMember[] GetMoveOrder()
+        {
+            // Intake de algae (piso o lollipop = Stack) viniendo de Stow o piso coral.
+            bool algaeIntakePose = CurrentSetpoint == ReefscapeSetpoints.Stack ||
+                (CurrentSetpoint == ReefscapeSetpoints.Intake && CurrentRobotMode == ReefscapeRobotMode.Algae);
+            if (algaeIntakePose && _atStowOrCoralGround)
+                return PivotThenElevatorWrist;
+
+            // Saliendo de Barge a cualquier otro setpoint.
+            if (_fromSetpoint == ReefscapeSetpoints.Barge && CurrentSetpoint != ReefscapeSetpoints.Barge)
+                return WristElevatorPivot;
+
+            // Bajando del reef a Stow: mismo orden con el que el real regresa a Coral Station.
+            if (CurrentSetpoint == ReefscapeSetpoints.Stow &&
+                _fromSetpoint is ReefscapeSetpoints.L2 or ReefscapeSetpoints.L3 or ReefscapeSetpoints.L4)
+                return ElevatorPivotWrist;
+
+            switch (CurrentSetpoint)
+            {
+                case ReefscapeSetpoints.L4:
+                case ReefscapeSetpoints.L3:
+                case ReefscapeSetpoints.Barge:
+                    return PivotElevatorWrist;
+                case ReefscapeSetpoints.L2:
+                case ReefscapeSetpoints.RobotSpecial: // Coral Station
+                    return ElevatorPivotWrist;
+                case ReefscapeSetpoints.LowAlgae:
+                case ReefscapeSetpoints.HighAlgae:
+                    return PivotWristElevator;
+                case ReefscapeSetpoints.Processor:
+                case ReefscapeSetpoints.Intake: // Piso coral / algae
+                    return ElevatorWristPivot;
+                default:
+                    return null;
+            }
+        }
+
+        private IEnumerator MoveInOrder(ArmMember[] order)
+        {
+            foreach (var member in order)
+            {
+                float wait = 0f;
+
+                // Tolerancias y velocidades del robot real: el siguiente eje arranca antes de que el anterior llegue.
+                switch (member)
+                {
+                    case ArmMember.Pivot:
+                        wait = WaitTime(Mathf.DeltaAngle(_targetArmAngle, _goalArmAngle), order == PivotThenElevatorWrist ? 10f : 25f, 99.7f, 0.25f);
+                        _targetArmAngle = _goalArmAngle;
+                        break;
+                    case ArmMember.Elevator:
+                        wait = WaitTime(_goalArmDistance - _targetArmDistance, 0.503f * elevatorUnitsPerMeter,
+                            1.2f * elevatorUnitsPerMeter, 0.1f);
+                        _targetArmDistance = _goalArmDistance;
+                        if (order == PivotThenElevatorWrist) wait = 0f; // la muneca sale al mismo tiempo
+                        break;
+                    case ArmMember.Wrist:
+                        wait = WaitTime(Mathf.DeltaAngle(_targetWristAngle, _goalWristAngle), order == WristElevatorPivot ? 10f : 84f, 180f, 0.1f);
+                        _targetWristAngle = _goalWristAngle;
+                        break;
+                }
+
+                if (wait > 0f) yield return new WaitForSeconds(wait);
+            }
+
+            _sequenceRunning = false;
+        }
+
+        private static float WaitTime(float delta, float tolerance, float speed, float accelTime)
+        {
+            float remaining = Mathf.Abs(delta) - tolerance;
+            return remaining > 0f ? remaining / speed + accelTime * 0.5f : 0f;
+        }
+
+        private void StopSequence()
+        {
+            if (_sequenceRunning && _sequence != null) StopCoroutine(_sequence);
+            _sequenceRunning = false;
         }
     }
 }

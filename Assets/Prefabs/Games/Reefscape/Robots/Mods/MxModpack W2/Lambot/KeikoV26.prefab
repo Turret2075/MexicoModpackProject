@@ -17531,7 +17531,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   brakeModeMultiplyer: 1
   ignoreDisabledMode: 1
-  lockJointOnDisable: 0
+  lockJointOnDisable: 1
   movementAudioClip: {fileID: 8300000, guid: 051c015ec20942b49991f38fa6461a39, type: 3}
   audioErrorThreshold: 3
   audioErrorDeltaThreshold: 60

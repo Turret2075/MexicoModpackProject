@@ -27310,7 +27310,7 @@ MonoBehaviour:
     redBumperMaterial: {fileID: 2100000, guid: beac88e7f65263148b5008196ff949be, type: 2}
     Vanity:
       AllowVanity: 1
-      VanityType: 0
+      VanityType: 2
       VanityColor: {r: 0, g: 0, b: 0, a: 0}
       VanityMaterial: {fileID: 2100000, guid: 3856117be8f9d1544bc7dd5bc957d4d6, type: 2}
       DisableOnVanity:

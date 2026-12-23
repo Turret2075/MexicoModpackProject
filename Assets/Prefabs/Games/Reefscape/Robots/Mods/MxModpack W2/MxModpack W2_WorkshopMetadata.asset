@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   modpack: {fileID: 11400000, guid: 7fbe79e83bff21f4fb794d54de84c1a0, type: 2}
   title: MxModpack W2
-  description: More Reefscape Mexican Teams, Ft. Lambot & Botbusters Green
-  previewImage: {fileID: 2800000, guid: 9dbed4aa97ad1ee49a43d43c6fcd3842, type: 3}
+  description: More Reefscape Mexican Teams, Ft. Lambot, Overture, Devolt & Botbusters
+    Green
+  previewImage: {fileID: 2800000, guid: 42b72e2dbf6bd3f4da4777c09b3ded5d, type: 3}
   tags:
   - Reefscape
   - Mexico

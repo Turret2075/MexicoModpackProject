@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4c7cfeec582b7349a4d6797aec17da3, type: 3}
   m_Name: GroundAlgaeIntake
   m_EditorClassIdentifier: 
-  armAngle: 32
-  wristAngle: 200
-  armDistance: 0
-  climberAngle: 90
+  armAngle: 18
+  wristAngle: 180
+  armDistance: 8
+  climbAngle: 0

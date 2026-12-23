@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   armAngle: 0
   wristAngle: 0
-  armDistance: 1
+  armDistance: 2
   climbAngle: 0
