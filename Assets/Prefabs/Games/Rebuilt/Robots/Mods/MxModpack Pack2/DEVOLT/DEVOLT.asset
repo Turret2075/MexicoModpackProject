@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be1409438a6844eea96767966da7413b, type: 3}
+  m_Name: DEVOLT
+  m_EditorClassIdentifier: 
+  teamNumber: 9134
+  teamName: DEVOLT
+  robotImage: {fileID: 0}
+  mainRobot:
+    displayName: DEVOLT
+    robotPrefab: {fileID: 5337357697915699675, guid: 404e160c2b7bdce4cb80e6552b2c69c7,
+      type: 3}
+    mainMenuPrefab: {fileID: 3163333314343874411, guid: 12aaabd7f4b1bbe40a02b45ab18f2e4d,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 451907774528323557, guid: 9a4e568d41a85144e8c995057ea415d5,
+      type: 3}
+    preloadGamePiece: {fileID: 0}
+    tutorialCards:
+    - {fileID: 5220054510496326878, guid: 1d97988a077c0754bbb699b0b7dbd183, type: 3}
+    - {fileID: 5716893005111818282, guid: c779c882b6f576a45b74ec2a2877ba5b, type: 3}
+    - {fileID: 1818014860889116307, guid: 644a026358daec8468901ffe89d0217b, type: 3}
+  alternateRobots: []

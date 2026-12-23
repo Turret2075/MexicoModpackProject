@@ -5450,7 +5450,7 @@ GameObject:
   - component: {fileID: 461682931456351612}
   m_Layer: 6
   m_Name: Box (11)
-  m_TagString: Untagged
+  m_TagString: Bumpers
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -25635,7 +25635,7 @@ GameObject:
   - component: {fileID: 2377405653874003749}
   m_Layer: 6
   m_Name: Box (12)
-  m_TagString: Untagged
+  m_TagString: Bumpers
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -43124,7 +43124,7 @@ GameObject:
   - component: {fileID: 1457777159232879810}
   m_Layer: 6
   m_Name: Box (10)
-  m_TagString: Untagged
+  m_TagString: Bumpers
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -88140,7 +88140,7 @@ GameObject:
   - component: {fileID: 1983197931004421078}
   m_Layer: 6
   m_Name: Box (8)
-  m_TagString: Untagged
+  m_TagString: Bumpers
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -102288,7 +102288,7 @@ GameObject:
   - component: {fileID: 1977852348202369675}
   m_Layer: 6
   m_Name: Box (7)
-  m_TagString: Untagged
+  m_TagString: Bumpers
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -105230,7 +105230,7 @@ GameObject:
   - component: {fileID: 4017256244043040071}
   m_Layer: 6
   m_Name: Box (6)
-  m_TagString: Untagged
+  m_TagString: Bumpers
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -146619,7 +146619,7 @@ GameObject:
   - component: {fileID: 841154157476637483}
   m_Layer: 6
   m_Name: Box (9)
-  m_TagString: Untagged
+  m_TagString: Bumpers
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

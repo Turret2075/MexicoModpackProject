@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be1409438a6844eea96767966da7413b, type: 3}
+  m_Name: DesertEagles
+  m_EditorClassIdentifier: 
+  teamNumber: 5705
+  teamName: Desert Eagles
+  robotImage: {fileID: 21300000, guid: c8bd6112d83ff9546879a526d2d9b866, type: 3}
+  mainRobot:
+    displayName: Desert Eagles
+    robotPrefab: {fileID: 4615160399745858846, guid: 917c97a6ddb77804fbfa41593807a2c0,
+      type: 3}
+    mainMenuPrefab: {fileID: 458848126558757208, guid: 5449cd84ed9d12b4cbee87978b27f171,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 8343423229163140773, guid: 01ee591dd99fc294481db7ffe65dfdc4,
+      type: 3}
+    preloadGamePiece: {fileID: 2886892246794840118, guid: 96adc4350dc09d942b6bf56af73710ca,
+      type: 3}
+    tutorialCards:
+    - {fileID: 1719259349375180105, guid: 672f153c63d2d264aa24a8dd412a5e3a, type: 3}
+    - {fileID: 956618097103586524, guid: d8fcb3774c39b014cb41a1c85bc854ff, type: 3}
+    - {fileID: 3806974244049578668, guid: 36745ec6be045a044b8641e54c784954, type: 3}
+  alternateRobots: []
