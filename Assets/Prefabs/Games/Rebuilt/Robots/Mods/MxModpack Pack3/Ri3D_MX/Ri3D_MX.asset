@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be1409438a6844eea96767966da7413b, type: 3}
+  m_Name: Ri3D_MX
+  m_EditorClassIdentifier: 
+  teamNumber: 9917
+  teamName: Ri3D_MX
+  robotImage: {fileID: 0}
+  mainRobot:
+    displayName: Esquite
+    robotPrefab: {fileID: 7801397368907772899, guid: bcfe6cc2b019fe949ac0d0c97070883f,
+      type: 3}
+    mainMenuPrefab: {fileID: 667359707689316778, guid: 51f8eebe7f28386408bc72bcf7aa2361,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 778500316571165265, guid: 648e0d04a5dd4cf41944922e46a63fa4,
+      type: 3}
+    preloadGamePiece: {fileID: 0}
+    tutorialCards:
+    - {fileID: 5677434103549158369, guid: 102dee395e118c640986c3c73e9787d4, type: 3}
+    - {fileID: 1320918751925008146, guid: 6dde1b12efb404f47b2d14415f6de498, type: 3}
+    - {fileID: 7704424301749975950, guid: 8d1c9ffd730a257468b459f0fc213d91, type: 3}
+  alternateRobots: []

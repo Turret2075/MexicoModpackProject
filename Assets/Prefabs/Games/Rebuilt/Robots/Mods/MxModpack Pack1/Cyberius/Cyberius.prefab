@@ -50012,7 +50012,6 @@ GameObject:
   - component: {fileID: 8642227068554090996}
   - component: {fileID: 6505856576454845069}
   - component: {fileID: 4368237617945918214}
-  - component: {fileID: 543046931767002210}
   m_Layer: 6
   m_Name: 0004_Rampa v3:1
   m_TagString: Untagged
@@ -50087,45 +50086,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &543046931767002210
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4011719867936969248}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3216fea64d8f15ad89adfa3e559decdf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dissolveAngle: 24.8
-  decimateRatio: 0.05
-  thicknessMm: 3
-  minPieceAreaMm2: 1200
-  enableClustering: 1
-  coplanarMergeAngle: 14.1
-  mergeCylinders: 0
-  sharpEdgeAngle: 90
-  edgeVertexPriority: 10
-  maxHullAreaRatio: 1.27
-  maxPlaneDeviationRatio: 0.1
-  internalGapJumpMm: 60
-  pairOpposingFaces: 1
-  maxWallThicknessMm: 25
-  useBoxColliders: 1
-  boxFitTolerance: 0.8
-  physicMaterial: {fileID: 13400000, guid: 99a4521ed91e2a74fb49255117e7d7d0, type: 2}
-  includeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  excludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  layerOverridePriority: 0
-  showGizmos: 1
-  gizmoColor: {r: 0, g: 1, b: 0.4, a: 0.5}
-  generatedCollidersRoot: {fileID: 0}
 --- !u!1 &4013219816989464469
 GameObject:
   m_ObjectHideFlags: 0

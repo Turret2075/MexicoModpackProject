@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   modpack: {fileID: 11400000, guid: 11f710cc7f09a8c419bb7417b2a8c9b0, type: 2}
   title: MxModpack Pack2
-  description: Second modpack of the MexicoModpackProject. Ft. teams 3478, 4635 &
-    7102.
-  previewImage: {fileID: 2800000, guid: 21e325083b5dcfc41b871a592fbdf827, type: 3}
+  description: Second modpack of the MexicoModpackProject. Ft. teams Lambot, Botbusters,
+    Desert Eagles, Daedalus, Overture & Devolt.
+  previewImage: {fileID: 2800000, guid: 837183028132e9d4ea0d7a82941aab05, type: 3}
   tags:
   - Mexico
   - Turret

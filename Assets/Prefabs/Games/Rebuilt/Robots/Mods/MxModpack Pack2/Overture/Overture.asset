@@ -14,16 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   teamNumber: 7421
   teamName: Overture
-  robotImage: {fileID: 0}
+  robotImage: {fileID: 21300000, guid: 69b9c68a17a6ba0479fd781084a5639e, type: 3}
   mainRobot:
-    displayName: Overture
+    displayName: Shelby 1.0
     robotPrefab: {fileID: 6432313615324500539, guid: 2a91e221bef64324887c6f3cd3044123,
       type: 3}
     mainMenuPrefab: {fileID: 782676318857700006, guid: 0983e8a427bc2ef448c706baef9cd6ab,
       type: 3}
     spawnSelectionPrefab: {fileID: 6470394741336789481, guid: 36b8475628c1574469a2506f6674ce45,
       type: 3}
-    preloadGamePiece: {fileID: 0}
+    preloadGamePiece: {fileID: 2886892246794840118, guid: 96adc4350dc09d942b6bf56af73710ca,
+      type: 3}
     tutorialCards:
     - {fileID: 239124337056223744, guid: 42c4acd209e3b86498bea747383b379c, type: 3}
     - {fileID: 5481455637306154053, guid: 7cd61bb5f9c243645a93e3fc6773f4f4, type: 3}

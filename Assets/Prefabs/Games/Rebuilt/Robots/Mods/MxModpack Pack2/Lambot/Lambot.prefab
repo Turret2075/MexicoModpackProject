@@ -11725,7 +11725,6 @@ GameObject:
   - component: {fileID: 7365436469527907324}
   - component: {fileID: 7654607106829928854}
   - component: {fileID: 2084517463144094340}
-  - component: {fileID: 8031723840321890358}
   m_Layer: 6
   m_Name: LB26-03_32_3dprint anillo inferior-1
   m_TagString: Untagged
@@ -11800,45 +11799,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8031723840321890358
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1145344848677713790}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3216fea64d8f15ad89adfa3e559decdf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dissolveAngle: 17.5
-  decimateRatio: 0.05
-  thicknessMm: 3
-  minPieceAreaMm2: 1200
-  enableClustering: 1
-  coplanarMergeAngle: 14.1
-  mergeCylinders: 0
-  sharpEdgeAngle: 90
-  edgeVertexPriority: 10
-  maxHullAreaRatio: 1.27
-  maxPlaneDeviationRatio: 0.1
-  internalGapJumpMm: 60
-  pairOpposingFaces: 1
-  maxWallThicknessMm: 25
-  useBoxColliders: 1
-  boxFitTolerance: 0.8
-  physicMaterial: {fileID: 13400000, guid: 20e7d1a69977f2248b454fb4fca44b0a, type: 2}
-  includeLayers:
-    serializedVersion: 2
-    m_Bits: 64
-  excludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  layerOverridePriority: 0
-  showGizmos: 1
-  gizmoColor: {r: 0, g: 1, b: 0.4, a: 0.5}
-  generatedCollidersRoot: {fileID: 0}
 --- !u!1 &1165918550206544685
 GameObject:
   m_ObjectHideFlags: 0
@@ -17676,7 +17636,6 @@ GameObject:
   - component: {fileID: 5822366833206695241}
   - component: {fileID: 5791005758373220955}
   - component: {fileID: 2052874738559078231}
-  - component: {fileID: 5243237488729053048}
   m_Layer: 6
   m_Name: LB26-03_09_pared indexer-1
   m_TagString: Untagged
@@ -17751,45 +17710,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &5243237488729053048
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1754190570002435413}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3216fea64d8f15ad89adfa3e559decdf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dissolveAngle: 17.5
-  decimateRatio: 0.05
-  thicknessMm: 3
-  minPieceAreaMm2: 1200
-  enableClustering: 1
-  coplanarMergeAngle: 14.1
-  mergeCylinders: 0
-  sharpEdgeAngle: 90
-  edgeVertexPriority: 10
-  maxHullAreaRatio: 1.27
-  maxPlaneDeviationRatio: 0.1
-  internalGapJumpMm: 60
-  pairOpposingFaces: 1
-  maxWallThicknessMm: 25
-  useBoxColliders: 1
-  boxFitTolerance: 0.8
-  physicMaterial: {fileID: 13400000, guid: 20e7d1a69977f2248b454fb4fca44b0a, type: 2}
-  includeLayers:
-    serializedVersion: 2
-    m_Bits: 64
-  excludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  layerOverridePriority: 0
-  showGizmos: 1
-  gizmoColor: {r: 0, g: 1, b: 0.4, a: 0.5}
-  generatedCollidersRoot: {fileID: 0}
 --- !u!1 &1755166100681712966
 GameObject:
   m_ObjectHideFlags: 0
@@ -19298,7 +19218,6 @@ GameObject:
   - component: {fileID: 7278990399983092921}
   - component: {fileID: 7035601528320804669}
   - component: {fileID: 4920965782746512266}
-  - component: {fileID: 5977836276865805418}
   m_Layer: 6
   m_Name: LB26-03_36_Anillo Recortado-1
   m_TagString: Untagged
@@ -19373,45 +19292,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &5977836276865805418
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1894931758986770314}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3216fea64d8f15ad89adfa3e559decdf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dissolveAngle: 17.5
-  decimateRatio: 0.05
-  thicknessMm: 3
-  minPieceAreaMm2: 1200
-  enableClustering: 1
-  coplanarMergeAngle: 14.1
-  mergeCylinders: 0
-  sharpEdgeAngle: 90
-  edgeVertexPriority: 10
-  maxHullAreaRatio: 1.27
-  maxPlaneDeviationRatio: 0.1
-  internalGapJumpMm: 60
-  pairOpposingFaces: 1
-  maxWallThicknessMm: 25
-  useBoxColliders: 1
-  boxFitTolerance: 0.8
-  physicMaterial: {fileID: 13400000, guid: 20e7d1a69977f2248b454fb4fca44b0a, type: 2}
-  includeLayers:
-    serializedVersion: 2
-    m_Bits: 64
-  excludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  layerOverridePriority: 0
-  showGizmos: 1
-  gizmoColor: {r: 0, g: 1, b: 0.4, a: 0.5}
-  generatedCollidersRoot: {fileID: 0}
 --- !u!1 &1912874668568274793
 GameObject:
   m_ObjectHideFlags: 0
@@ -37732,7 +37612,6 @@ GameObject:
   - component: {fileID: 7586454301212585110}
   - component: {fileID: 3950519643109297163}
   - component: {fileID: 7122648808664191558}
-  - component: {fileID: 2250201300309566560}
   m_Layer: 6
   m_Name: LB26-03_33_3dprint anillo inferior 4-1
   m_TagString: Untagged
@@ -37807,45 +37686,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &2250201300309566560
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3802781623545348451}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3216fea64d8f15ad89adfa3e559decdf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dissolveAngle: 17.5
-  decimateRatio: 0.05
-  thicknessMm: 3
-  minPieceAreaMm2: 1200
-  enableClustering: 1
-  coplanarMergeAngle: 14.1
-  mergeCylinders: 0
-  sharpEdgeAngle: 90
-  edgeVertexPriority: 10
-  maxHullAreaRatio: 1.27
-  maxPlaneDeviationRatio: 0.1
-  internalGapJumpMm: 60
-  pairOpposingFaces: 1
-  maxWallThicknessMm: 25
-  useBoxColliders: 1
-  boxFitTolerance: 0.8
-  physicMaterial: {fileID: 13400000, guid: 20e7d1a69977f2248b454fb4fca44b0a, type: 2}
-  includeLayers:
-    serializedVersion: 2
-    m_Bits: 64
-  excludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  layerOverridePriority: 0
-  showGizmos: 1
-  gizmoColor: {r: 0, g: 1, b: 0.4, a: 0.5}
-  generatedCollidersRoot: {fileID: 0}
 --- !u!1 &3805034636126666539
 GameObject:
   m_ObjectHideFlags: 0
@@ -49755,7 +49595,6 @@ GameObject:
   - component: {fileID: 1793824657366454461}
   - component: {fileID: 1257271190071799886}
   - component: {fileID: 994836484396519288}
-  - component: {fileID: 3548592469610478660}
   m_Layer: 6
   m_Name: LB26-03_32_3dprint anillo inferior-2
   m_TagString: Untagged
@@ -49830,45 +49669,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &3548592469610478660
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4936776673989861184}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3216fea64d8f15ad89adfa3e559decdf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dissolveAngle: 17.5
-  decimateRatio: 0.05
-  thicknessMm: 3
-  minPieceAreaMm2: 1200
-  enableClustering: 1
-  coplanarMergeAngle: 14.1
-  mergeCylinders: 0
-  sharpEdgeAngle: 90
-  edgeVertexPriority: 10
-  maxHullAreaRatio: 1.27
-  maxPlaneDeviationRatio: 0.1
-  internalGapJumpMm: 60
-  pairOpposingFaces: 1
-  maxWallThicknessMm: 25
-  useBoxColliders: 1
-  boxFitTolerance: 0.8
-  physicMaterial: {fileID: 13400000, guid: 20e7d1a69977f2248b454fb4fca44b0a, type: 2}
-  includeLayers:
-    serializedVersion: 2
-    m_Bits: 64
-  excludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  layerOverridePriority: 0
-  showGizmos: 1
-  gizmoColor: {r: 0, g: 1, b: 0.4, a: 0.5}
-  generatedCollidersRoot: {fileID: 0}
 --- !u!1 &4936931259595925928
 GameObject:
   m_ObjectHideFlags: 0
@@ -72301,7 +72101,6 @@ GameObject:
   - component: {fileID: 3474133132595636695}
   - component: {fileID: 6837670264879443223}
   - component: {fileID: 4235414064068581619}
-  - component: {fileID: 5575770082838958449}
   m_Layer: 6
   m_Name: LB26-03_37_Anillo Roborio-1
   m_TagString: Untagged
@@ -72376,45 +72175,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &5575770082838958449
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7031791522466623909}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3216fea64d8f15ad89adfa3e559decdf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dissolveAngle: 17.5
-  decimateRatio: 0.05
-  thicknessMm: 3
-  minPieceAreaMm2: 1200
-  enableClustering: 1
-  coplanarMergeAngle: 14.1
-  mergeCylinders: 0
-  sharpEdgeAngle: 90
-  edgeVertexPriority: 10
-  maxHullAreaRatio: 1.27
-  maxPlaneDeviationRatio: 0.1
-  internalGapJumpMm: 60
-  pairOpposingFaces: 1
-  maxWallThicknessMm: 25
-  useBoxColliders: 1
-  boxFitTolerance: 0.8
-  physicMaterial: {fileID: 13400000, guid: 20e7d1a69977f2248b454fb4fca44b0a, type: 2}
-  includeLayers:
-    serializedVersion: 2
-    m_Bits: 64
-  excludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  layerOverridePriority: 0
-  showGizmos: 1
-  gizmoColor: {r: 0, g: 1, b: 0.4, a: 0.5}
-  generatedCollidersRoot: {fileID: 0}
 --- !u!1 &7032932149167911557
 GameObject:
   m_ObjectHideFlags: 0
@@ -90632,7 +90392,6 @@ GameObject:
   - component: {fileID: 7490211641733397477}
   - component: {fileID: 1669784810498230039}
   - component: {fileID: 2029922313234211748}
-  - component: {fileID: 3086889769090922798}
   m_Layer: 6
   m_Name: LB26-02-313-cubre torreta 2-1
   m_TagString: Untagged
@@ -90707,45 +90466,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &3086889769090922798
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8712468565852513302}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3216fea64d8f15ad89adfa3e559decdf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dissolveAngle: 17.5
-  decimateRatio: 0.05
-  thicknessMm: 3
-  minPieceAreaMm2: 1200
-  enableClustering: 1
-  coplanarMergeAngle: 14.1
-  mergeCylinders: 0
-  sharpEdgeAngle: 90
-  edgeVertexPriority: 10
-  maxHullAreaRatio: 1.27
-  maxPlaneDeviationRatio: 0.1
-  internalGapJumpMm: 60
-  pairOpposingFaces: 1
-  maxWallThicknessMm: 25
-  useBoxColliders: 1
-  boxFitTolerance: 0.8
-  physicMaterial: {fileID: 13400000, guid: 7753f476d8594a0498685718bfc29b13, type: 2}
-  includeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  excludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  layerOverridePriority: 0
-  showGizmos: 1
-  gizmoColor: {r: 0, g: 1, b: 0.4, a: 0.5}
-  generatedCollidersRoot: {fileID: 0}
 --- !u!1 &8712890233108406090
 GameObject:
   m_ObjectHideFlags: 0

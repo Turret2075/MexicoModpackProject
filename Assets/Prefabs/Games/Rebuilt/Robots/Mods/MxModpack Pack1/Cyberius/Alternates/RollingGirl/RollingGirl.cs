@@ -27,8 +27,10 @@ public class RollingGirl : RebuiltTurretRobot
     [SerializeField] private RollerGroup floorRollers;
     [Tooltip("Indexer 2: Singulator tipo banda (de Cyberius). Corre a un múltiplo de la velocidad del shooter.")]
     [SerializeField] private RollerGroup singulatorBelt;
-    [Tooltip("Indexer 3: Uptake (upper feeder de Daedalus).")]
-    [SerializeField] private RollerGroup uptakeRollers;
+    [Tooltip("Indexer 3: Uptake frontal (feeder, upper feeder de Daedalus). Empuja el fuel hacia el shooter.")]
+    [SerializeField] private RollerGroup uptakeFront;
+    [Tooltip("Uptake trasero. Gira a la misma velocidad que el frontal pero en sentido contrario. Si no se asigna, solo corre el frontal.")]
+    [SerializeField] private RollerGroup uptakeBack;
 
     [Header("PIDS")]
     // Turret: Ratchet TurretPids (kP 0.5, kI 0, kD 3, Max 10, Isat 0).
@@ -98,6 +100,10 @@ public class RollingGirl : RebuiltTurretRobot
     [Header("Indexer Values")]
     [Tooltip("Uptake mientras se alimenta el shooter (Daedalus indexerRpm).")]
     [SerializeField] private float uptakeRpm = 980f;
+    [Tooltip("RPM del uptake en reversa de alimentación (Daedalus reverseRollerRpm). El frontal gira a -valor y el trasero a +valor.")]
+    [SerializeField] private float uptakeReverseRpm = 680f;
+    [Tooltip("RPM de reversa del uptake al dejar de alimentar, para sacar fuel del flywheel. 0 desactiva.")]
+    [SerializeField, Min(0f)] private float uptakeBackoffRpm = 15f;
     [Tooltip("RollerFloor mientras se alimenta el shooter (VOLTEC floorRpm). El signo es el de VOLTEC: va al revés que el uptake.")]
     [SerializeField] private float floorRpm = -2200f;
     [Tooltip("Múltiplo de la velocidad del shooter para la banda singulatora (Cyberius floorBeltMultiplier).")]
@@ -125,6 +131,8 @@ public class RollingGirl : RebuiltTurretRobot
     private bool reversing;
     private float targetHoodAngle;
     private float currentShooterRpm;
+    // Velocidad objetivo del shooter, sin esperar alineación. La banda la usa para correr mientras dispara.
+    private float desiredShooterRpm;
     private Rigidbody robotRigidbody;
     private Vector3 smoothedVelocity;
 
@@ -212,7 +220,7 @@ public class RollingGirl : RebuiltTurretRobot
 
         floorRollers.SetRpm(FloorDir(intakingFeedRpm));
         singulatorBelt.SetRpm(intakingFeedRpm);
-        uptakeRollers.Stop();
+        StopUptake();
     }
 
     // Intake y alimentación del shooter al mismo tiempo.
@@ -262,22 +270,44 @@ public class RollingGirl : RebuiltTurretRobot
         }
         else
         {
-            ReverseIndexers();
+            HoldIndexers();
         }
+    }
+
+    // Sin alineación: floor y uptake frenados, pero la banda sigue al shooter para que el fuel suba.
+    private void HoldIndexers()
+    {
+        floorRollers.SetRpm(-FloorDir(indexerReverseRpm));
+        singulatorBelt.SetRpm(desiredShooterRpm * beltMultiplier);
+        BackoffUptake();
+    }
+
+    // Como Lambot: al parar el feed el uptake gira un poco en reversa, espejeado en el trasero.
+    private void BackoffUptake()
+    {
+        uptakeFront.SetRpm(-uptakeBackoffRpm);
+        if (uptakeBack != null) uptakeBack.SetRpm(uptakeBackoffRpm);
+    }
+
+    private void StopUptake()
+    {
+        uptakeFront.Stop();
+        if (uptakeBack != null) uptakeBack.Stop();
     }
 
     private void FeedIndexers()
     {
         floorRollers.SetRpm(floorRpm);
-        singulatorBelt.SetRpm(currentShooterRpm * beltMultiplier);
-        uptakeRollers.SetRpm(uptakeRpm);
+        singulatorBelt.SetRpm(desiredShooterRpm * beltMultiplier);
+        uptakeFront.SetRpm(uptakeRpm);
+        if (uptakeBack != null) uptakeBack.SetRpm(-uptakeRpm);
     }
 
     private void ReverseIndexers()
     {
         floorRollers.SetRpm(-FloorDir(indexerReverseRpm));
         singulatorBelt.SetRpm(-indexerReverseRpm);
-        uptakeRollers.SetRpm(-indexerReverseRpm);
+        BackoffUptake();
     }
 
     // Intake lineal y barra kicker, igual que Daedalus. RobotSpecial2 colapsa el intake.
@@ -330,6 +360,7 @@ public class RollingGirl : RebuiltTurretRobot
         if (!shootRequested)
         {
             currentShooterRpm = 0f;
+            desiredShooterRpm = 0f;
             shooterRollers.SetRpm(0f);
             hoodRollers.SetRpm(0f);
             targetHoodAngle = hoodIdleAngle;
@@ -339,6 +370,7 @@ public class RollingGirl : RebuiltTurretRobot
         if (UnderTrench(turret.transform, trenchClearance))
         {
             currentShooterRpm = trenchReverseRpm;
+            desiredShooterRpm = 0f;
             shooterRollers.SetRpm(trenchReverseRpm);
             hoodRollers.SetRpm(trenchReverseRpm * shooterToHoodReduction);
             targetHoodAngle = hoodIdleAngle;
@@ -361,6 +393,7 @@ public class RollingGirl : RebuiltTurretRobot
         }
 
         targetHoodAngle = Mathf.Clamp(hoodAngle, hoodAngleLimits.x, hoodAngleLimits.y);
+        desiredShooterRpm = shooterRpm;
 
         // Ratchet: el shooter solo gira cuando la torreta ya está dentro de tolerancia.
         bool aimed = ManualShoot || TurretWithinTolerance();
@@ -495,7 +528,8 @@ public class RollingGirl : RebuiltTurretRobot
             intakeRollers.SetRpm(-reverseRollerRpm);
             floorRollers.SetRpm(-FloorDir(reverseRollerRpm));
             singulatorBelt.SetRpm(-reverseRollerRpm);
-            uptakeRollers.SetRpm(-reverseRollerRpm);
+            uptakeFront.SetRpm(-uptakeReverseRpm);
+            if (uptakeBack != null) uptakeBack.SetRpm(uptakeReverseRpm);
             shooterRollers.SetRpm(-reverseRollerRpm);
             hoodRollers.SetRpm(-reverseRollerRpm);
             reversing = true;
@@ -507,7 +541,7 @@ public class RollingGirl : RebuiltTurretRobot
             intakeRollers.Stop();
             floorRollers.Stop();
             singulatorBelt.Stop();
-            uptakeRollers.Stop();
+            StopUptake();
             shooterRollers.Stop();
             hoodRollers.Stop();
             reversing = false;

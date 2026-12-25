@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: MxModpack Pack2
   m_EditorClassIdentifier: 
   modpackName: MxModpack Pack2
-  modpackVersion: 4.0.0
+  modpackVersion: 6.0.0
   authorName: MexicoModpackTeam
   description: Second modpack of the MexicoModpackProject.
-  thumbnail: {fileID: 21300000, guid: 21e325083b5dcfc41b871a592fbdf827, type: 3}
+  thumbnail: {fileID: 21300000, guid: 837183028132e9d4ea0d7a82941aab05, type: 3}
   robots:
   - {fileID: 11400000, guid: dd6220c55b470e648a0e1307141d6c7d, type: 2}
   - {fileID: 11400000, guid: c8c8cf8263300004c8e18a6eccb747d6, type: 2}
   - {fileID: 11400000, guid: 356b7b9f71357cd40919b25fc7fd48c2, type: 2}
   - {fileID: 11400000, guid: cded6c550e1d3074aa8c624bab6a8c1f, type: 2}
+  - {fileID: 11400000, guid: 9c1483876b8122d408077eb343ddb17c, type: 2}
+  - {fileID: 11400000, guid: a0f3cff18f447ba47bba1bce3ae20c70, type: 2}
