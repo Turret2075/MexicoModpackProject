@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MxModpack W2
   m_EditorClassIdentifier: 
   modpackName: MxModpack W2
-  modpackVersion: 3.1.0
+  modpackVersion: 3.2.0
   authorName: MexicoModpackTeam
   description: Reefscape Mexican Teams
   thumbnail: {fileID: 21300000, guid: 42b72e2dbf6bd3f4da4777c09b3ded5d, type: 3}
